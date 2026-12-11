@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cha-Non Cafe, Lamai</title>
+<meta name="description" content="Coffee, tea, smoothies and Thai plates in Lamai, Koh Samui. Monday to Saturday 8:30 to 16:30.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* hallmark: shape "three ways to drink it" — the café's own drinks board turned into one switch (hot, iced, blended) that changes the cup and every price; then their numbered Thai plates 01–20 as a board
+   theme custom "cocoa and cream" from their logo (deep cocoa-red circle, cream, a cup over waves)
+   dynamic: the cup steams, fills with ice or swirls when you switch; prices roll to the new column
+   critique: prices from their two menu boards; breakfast and pancake plates have photos but no listed price, so none shown */
+:root{
+  --color-cocoa:oklch(0.34 0.08 30);
+  --color-cocoa-2:oklch(0.44 0.09 35);
+  --color-cream:oklch(0.97 0.015 80);
+  --color-latte:oklch(0.86 0.045 70);
+  --color-foam:oklch(0.99 0.008 85);
+  --color-ice:oklch(0.9 0.04 220);
+  --color-ink:oklch(0.25 0.04 35);
+  --color-muted:oklch(0.48 0.04 40);
+  --color-rule:oklch(0.25 0.04 35 / .14);
+  --font-display:"Itim","Comic Sans MS",cursive;
+  --font-body:"Sarabun",system-ui,sans-serif;
+  --space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2.5rem;--space-5:4rem;--space-6:6rem;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-cream);color:var(--color-ink);font:400 1.05rem/1.6 var(--font-body)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--color-cocoa-2);outline-offset:3px}
+.wrap{width:min(1100px,100% - 2*var(--space-3));margin-inline:auto}
+.demo{font-size:.88rem;text-align:center;padding:.55rem var(--space-2);background:var(--color-cocoa);color:var(--color-cream)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-4);align-items:center;padding:var(--space-4) 0 var(--space-5)}
+.badge{display:inline-flex;align-items:center;gap:.7rem;margin-bottom:var(--space-3)}
+.badge svg{width:64px;height:64px}
+.badge b{font-family:var(--font-display);font-weight:400;font-size:1.6rem;color:var(--color-cocoa)}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.08;margin:0 0 var(--space-2);color:var(--color-cocoa)}
+.hero p{margin:0 0 var(--space-3);color:var(--color-muted);max-width:38ch}
+.btns{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.btn{display:inline-block;padding:.8rem 1.3rem;border-radius:999px;background:var(--color-cocoa);color:var(--color-cream);font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--color-cocoa);box-shadow:inset 0 0 0 2px var(--color-cocoa)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2);align-items:end}
+.pair img{border-radius:var(--radius);width:100%;object-fit:cover}
+.pair img:first-child{aspect-ratio:4/5}
+.pair img:last-child{aspect-ratio:4/5;transform:translateY(-2rem)}
+.rate{font-size:.88rem;color:var(--color-muted);margin-top:var(--space-3)}
+
+section{padding:var(--space-5) 0}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.12;margin:0 0 var(--space-2);color:var(--color-cocoa)}
+.lede{color:var(--color-muted);max-width:50ch;margin:0 0 var(--space-4)}
+
+/* three ways */
+.ways{background:var(--color-cocoa);color:var(--color-cream)}
+.ways h2{color:var(--color-cream)}
+.ways .lede{color:oklch(0.97 0.015 80 / .75)}
+.ways .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--space-5);align-items:start}
+.switch{display:inline-flex;background:oklch(1 0 0 / .1);border-radius:999px;padding:.3rem;margin-bottom:var(--space-3)}
+.switch button{all:unset;cursor:pointer;padding:.6rem 1.2rem;border-radius:999px;font-weight:700}
+.switch button[aria-pressed="true"]{background:var(--color-cream);color:var(--color-cocoa)}
+.cupbox{position:sticky;top:var(--space-4)}
+.cupbox svg{width:100%;max-width:300px;display:block;margin-inline:auto;overflow:visible}
+.st{opacity:0;transition:opacity .4s}
+.ways[data-m="hot"] .st-hot,.ways[data-m="iced"] .st-iced,.ways[data-m="blend"] .st-blend{opacity:1}
+.steam path{animation:rise 2.4s ease-in-out infinite;transform-box:fill-box}
+.steam path:nth-child(2){animation-delay:.6s}.steam path:nth-child(3){animation-delay:1.2s}
+@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.9}100%{transform:translateY(-22px);opacity:0}}
+.cube{animation:bob 3s ease-in-out infinite;transform-box:fill-box}
+.cube:nth-child(2){animation-delay:.8s}.cube:nth-child(3){animation-delay:1.5s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
+.swirl{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2) var(--space-4)}
+.groups h3{font-family:var(--font-display);font-weight:400;font-size:1.4rem;margin:0 0 .3rem;color:var(--color-latte)}
+.r{display:flex;justify-content:space-between;gap:var(--space-2);padding:.38rem 0;border-bottom:1px solid oklch(1 0 0 / .12)}
+.r span:last-child{font-weight:700;white-space:nowrap;display:inline-block;transition:transform .3s,opacity .3s}
+.r.na{opacity:.35}
+.r span.flip{transform:translateY(-6px);opacity:0}
+.ways .note{font-size:.9rem;opacity:.7;margin-top:var(--space-3)}
+
+/* plates */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2)}
+.dish{background:var(--color-foam);border-radius:var(--radius);padding:var(--space-2);position:relative}
+.dish .no{position:absolute;top:-.7rem;left:var(--space-2);background:var(--color-cocoa);color:var(--color-cream);font-family:var(--font-display);border-radius:999px;padding:.05rem .6rem;font-size:.95rem}
+.dish h3{font-size:1rem;margin:.6rem 0 .2rem;line-height:1.3}
+.dish p{margin:0;font-size:.85rem;color:var(--color-muted)}
+.dish b{display:block;margin-top:.4rem;font-family:var(--font-display);font-weight:400;font-size:1.2rem;color:var(--color-cocoa)}
+.prot{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 var(--space-3)}
+.prot span{background:var(--color-latte);border-radius:999px;padding:.25rem .8rem;font-size:.9rem}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2);margin-bottom:var(--space-4)}
+.photos figure{margin:0}
+.photos img{border-radius:var(--radius);width:100%;aspect-ratio:4/5;object-fit:cover}
+.photos figcaption{font-size:.88rem;color:var(--color-muted);margin-top:.3rem}
+.snacks{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:var(--space-3)}
+.snacks span{border:1.5px dashed var(--color-cocoa-2);border-radius:999px;padding:.3rem .9rem;font-size:.92rem}
+
+.visit{background:var(--color-latte)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+.visit dl{margin:0;background:var(--color-foam);border-radius:var(--radius);padding:var(--space-3)}
+.visit dt{font-family:var(--font-display);font-size:1.15rem;color:var(--color-cocoa);margin-top:var(--space-2)}
+.visit dt:first-child{margin-top:0}
+.visit dd{margin:0;color:var(--color-muted)}
+footer{padding:var(--space-4) 0 var(--space-6);font-size:.86rem;color:var(--color-muted);text-align:center}
+footer p{margin:.3rem 0}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:1px;background:var(--color-cocoa);z-index:5}
+.bar a{flex:1;text-align:center;padding:.95rem .5rem;background:var(--color-cocoa);color:var(--color-cream);text-decoration:none;font-weight:700}
+.bar a:first-child{background:var(--color-latte);color:var(--color-cocoa)}
+@media (max-width:900px){
+  .hero .wrap,.ways .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .groups{grid-template-columns:minmax(0,1fr)}
+  .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cupbox{position:static}.cupbox svg{max-width:180px}
+  .bar{display:flex}
+  body .i18n{bottom:4.6rem}
+  footer{padding-bottom:7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Sample website made for Cha-Non Cafe. Not live yet; nothing here is final.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="badge">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="oklch(0.34 0.08 30)" stroke-width="3"/><path d="M19 26h22v9a11 11 0 0 1-22 0z" fill="oklch(0.34 0.08 30)"/><path d="M41 28h3a4 4 0 0 1 0 8h-3" fill="none" stroke="oklch(0.34 0.08 30)" stroke-width="2.5"/><path d="M14 50q6-4 12 0t12 0t12 0" fill="none" stroke="oklch(0.34 0.08 30)" stroke-width="2.5"/></svg>
+        <b>Cha-Non Cafe</b>
+      </div>
+      <h1>Coffee, Thai plates and pancakes in Lamai</h1>
+      <p>Hot, iced or blended drinks, smoothies and Thai food from 60 baht. Monday to Saturday, 8:30 to 16:30.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Cha-Non+Cafe+Lamai+Koh+Samui">Directions</a>
+        <a class="btn ghost" href="#drinks">See the menu</a>
+        <a class="btn ghost" href="tel:+66933080554">Call</a>
+      </div>
+      <p class="rate">5.0 on Google Maps from 167 reviews (Dec 2026).</p>
+    </div>
+    <div class="pair">
+      <img src="img/latte2.jpg" width="700" height="875" alt="A latte with a heart in the foam, next to a glass of water">
+      <img src="img/breakfast.jpg" width="800" height="1000" alt="Breakfast plate with two fried eggs, toast, ham, sausage and salad">
+    </div>
+  </div>
+</header>
+
+<section class="ways" id="drinks" data-m="iced">
+  <div class="wrap">
+    <div class="cupbox" aria-hidden="true">
+      <svg viewBox="0 0 200 240">
+        <g class="st st-hot steam" fill="none" stroke="oklch(0.97 0.015 80 / .8)" stroke-width="5" stroke-linecap="round"><path d="M80 40q-10 -14 0 -28"/><path d="M100 40q-10 -14 0 -28"/><path d="M120 40q-10 -14 0 -28"/></g>
+        <g class="st st-hot"><path d="M40 70h120v60a60 60 0 0 1-120 0z" fill="oklch(0.97 0.015 80)"/><path d="M160 85h12a20 20 0 0 1 0 40h-14" fill="none" stroke="oklch(0.97 0.015 80)" stroke-width="9"/><ellipse cx="100" cy="72" rx="56" ry="9" fill="oklch(0.55 0.09 45)"/><path d="M90 70q10 -8 20 0q-10 6 -20 0z" fill="oklch(0.95 0.03 80)"/><ellipse cx="100" cy="210" rx="78" ry="10" fill="oklch(0.97 0.015 80 / .5)"/></g>
+        <g class="st st-iced"><path d="M52 48h96l-12 176h-72z" fill="oklch(1 0 0 / .14)" stroke="oklch(0.97 0.015 80)" stroke-width="4" stroke-linejoin="round"/><path d="M58 100h84l-8 120h-68z" fill="oklch(0.66 0.1 55)"/><g fill="oklch(0.9 0.04 220 / .85)" stroke="oklch(1 0 0 / .6)" stroke-width="2"><rect class="cube" x="66" y="80" width="26" height="26" rx="5"/><rect class="cube" x="100" y="92" width="24" height="24" rx="5"/><rect class="cube" x="80" y="120" width="22" height="22" rx="5"/></g><path d="M118 20l-12 120" stroke="oklch(0.97 0.015 80)" stroke-width="7" stroke-linecap="round"/></g>
+        <g class="st st-blend"><path d="M52 60h96l-12 164h-72z" fill="oklch(1 0 0 / .14)" stroke="oklch(0.97 0.015 80)" stroke-width="4" stroke-linejoin="round"/><path d="M56 80h88l-10 140h-68z" fill="oklch(0.78 0.07 65)"/><path d="M52 62q48 -46 96 0z" fill="oklch(0.95 0.03 80)"/><g class="swirl"><path d="M100 140m-26 0a26 26 0 1 0 52 0a18 18 0 1 0 -36 0a10 10 0 1 0 20 0" fill="none" stroke="oklch(0.6 0.08 50)" stroke-width="4"/></g><path d="M120 10l-10 110" stroke="oklch(0.97 0.015 80)" stroke-width="7" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+    <div>
+      <h2>Hot, iced or blended</h2>
+      <p class="lede">Pick how you like it and the prices change with you.</p>
+      <div class="switch" role="group" aria-label="How you like it">
+        <button type="button" data-m="hot" aria-pressed="false">Hot</button>
+        <button type="button" data-m="iced" aria-pressed="true">Iced</button>
+        <button type="button" data-m="blend" aria-pressed="false">Blended</button>
+      </div>
+      <div class="groups">
+        <div>
+          <h3>Coffee</h3>
+          <div class="r" data-p="40,50,60"><span>Espresso</span><span></span></div>
+          <div class="r" data-p="40,50,60"><span>Cappuccino</span><span></span></div>
+          <div class="r" data-p="40,50,60"><span>Latte</span><span></span></div>
+          <div class="r" data-p="40,50,60"><span>Americano</span><span></span></div>
+          <div class="r" data-p="40,50,60"><span>Mocha</span><span></span></div>
+          <div class="r" data-p="-,60,70"><span>Caramel macchiato</span><span></span></div>
+          <div class="r" data-p="-,90,-"><span>Black coffee with coconut juice</span><span></span></div>
+          <div class="r" data-p="-,70,-"><span>Black coffee with orange juice</span><span></span></div>
+        </div>
+        <div>
+          <h3>Tea and milk</h3>
+          <div class="r" data-p="40,50,60"><span>Thai tea</span><span></span></div>
+          <div class="r" data-p="50,60,70"><span>Matcha green tea</span><span></span></div>
+          <div class="r" data-p="40,50,60"><span>Honey lemon green tea</span><span></span></div>
+          <div class="r" data-p="40,50,60"><span>Milk green tea</span><span></span></div>
+          <div class="r" data-p="40,50,60"><span>Cocoa</span><span></span></div>
+          <div class="r" data-p="40,50,60"><span>Caramel milk</span><span></span></div>
+          <div class="r" data-p="-,50,60"><span>Pink milk</span><span></span></div>
+          <div class="r" data-p="-,50,60"><span>Taro</span><span></span></div>
+        </div>
+      </div>
+      <p class="note">Smoothies 50 to 80, Italian sodas 50 to 60. Extra shot 10.</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Thai plates, numbered like our board</h2>
+    <p class="lede">Choose what goes in. Most plates are 60 to 80 baht.</p>
+    <div class="prot"><span>Pork</span><span>Chicken</span><span>Shrimp</span><span>Squid</span></div>
+    <div class="photos">
+      <figure><img src="img/padthai.jpg" width="1000" height="667" alt="Pad thai wrapped in a thin omelette, with lime and bean sprouts" loading="lazy" style="aspect-ratio:4/5"><figcaption>11 Pad thai</figcaption></figure>
+      <figure><img src="img/pancake.jpg" width="800" height="1000" alt="Pancakes with banana, kiwi, orange and chocolate sauce" loading="lazy"><figcaption>Pancakes</figcaption></figure>
+      <figure><img src="img/sandwich.jpg" width="800" height="1000" alt="Sandwiches with bacon and fries on a wooden board" loading="lazy"><figcaption>Sandwiches</figcaption></figure>
+      <figure><img src="img/thaitea.jpg" width="700" height="875" alt="An iced Thai tea" loading="lazy"><figcaption>Iced Thai tea</figcaption></figure>
+    </div>
+    <div class="board">
+      <div class="dish"><span class="no">01</span><h3>Shrimp paste fried rice</h3><b>120</b></div>
+      <div class="dish"><span class="no">03</span><h3>Rice with holy basil</h3><p>krapao</p><b>60–80</b></div>
+      <div class="dish"><span class="no">05</span><h3>Fried rice</h3><b>60–80</b></div>
+      <div class="dish"><span class="no">07</span><h3>Rice with garlic fried meat</h3><b>60–80</b></div>
+      <div class="dish"><span class="no">08</span><h3>Clear soup with tofu and pork</h3><b>80</b></div>
+      <div class="dish"><span class="no">09</span><h3>Thai omelette</h3><p>minced pork, shrimp or chicken</p><b>60–80</b></div>
+      <div class="dish"><span class="no">11</span><h3>Pad thai</h3><b>70–90</b></div>
+      <div class="dish"><span class="no">12</span><h3>Pad see ew</h3><p>stir-fried soy sauce noodles</p><b>60–80</b></div>
+      <div class="dish"><span class="no">13</span><h3>Rad na</h3><b>60–80</b></div>
+      <div class="dish"><span class="no">14</span><h3>Pad kee mao</h3><p>with rice or noodles</p><b>60–80</b></div>
+      <div class="dish"><span class="no">16</span><h3>Spaghetti carbonara</h3><b>120</b></div>
+      <div class="dish"><span class="no">18</span><h3>Spicy pork salad</h3><p>fermented pork, crab sticks</p><b>120</b></div>
+    </div>
+    <div class="snacks"><span>French fries 60</span><span>Nuggets 60</span><span>Spring rolls 60–70</span><span>Fried sausage 60</span><span>Garlic bread 60</span></div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <h2>Come for a coffee</h2>
+      <p class="lede">Seats outside, takeaway, and a table to work on a laptop.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Cha-Non+Cafe+Lamai+Koh+Samui">Open in Google Maps</a>
+        <a class="btn ghost" href="tel:+66933080554">Call us</a>
+      </div>
+    </div>
+    <dl>
+      <dt>Address</dt><dd>142/5 Maret, Lamai, Koh Samui 84310</dd>
+      <dt>Hours</dt><dd>Monday to Saturday, 8:30 to 16:30. Closed on Sundays.</dd>
+      <dt>Phone</dt><dd>093 308 0554</dd>
+    </dl>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Cha-Non Cafe, Lamai, Koh Samui.</p>
+    <p>Photos from Cha-Non Cafe's own Google Maps uploads. Prices from their menu boards; details from Google Maps, December 2026.</p>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+66933080554">Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Cha-Non+Cafe+Lamai+Koh+Samui">Directions</a>
+  <a href="#drinks">Menu</a>
+</nav>
+<script>
+(function(){
+  var sec=document.getElementById('drinks'),bs=sec.querySelectorAll('.switch button'),rows=sec.querySelectorAll('.r'),idx={hot:0,iced:1,blend:2};
+  function set(m,anim){sec.setAttribute('data-m',m);bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===m?'true':'false')});
+    rows.forEach(function(r){var p=r.getAttribute('data-p').split(',')[idx[m]],s=r.lastElementChild;
+      function put(){s.textContent=p==='-'?'–':p;r.classList.toggle('na',p==='-');s.classList.remove('flip')}
+      if(anim){s.classList.add('flip');setTimeout(put,180)}else put()})}
+  bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-m'),!window.matchMedia('(prefers-reduced-motion: reduce)').matches)})});
+  set('iced',false);
+})();
+</script>
+<script src="th.js"></script>
+<script src="../i18n.js"></script>
+</body>
+</html>

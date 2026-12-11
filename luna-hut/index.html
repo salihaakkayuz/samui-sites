@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Luna Hut, Maenam</title>
+<meta name="description" content="A family-run Thai kitchen in Maenam, Koh Samui, with seafood, vegan dishes and breakfast. Every day 10:30 to 21:30.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* hallmark: shape "from new moon to full" — a moon in the corner fills as you scroll down the page, from the morning plates to dinner under the lights; every plate sits on a woven rattan mat like on their tables
+   theme custom "moon and rattan" from the name and their tables: night indigo, moon cream, orchid violet, rattan tan
+   dynamic: the moon's phase follows the scroll; rattan mats turn a little as the plates come into view
+   critique: no prices were found, so none are shown; dish names only from their Google menu */
+:root{
+  --color-night:oklch(0.25 0.05 280);
+  --color-night-2:oklch(0.33 0.06 285);
+  --color-moon:oklch(0.95 0.03 90);
+  --color-orchid:oklch(0.6 0.16 320);
+  --color-rattan:oklch(0.78 0.06 75);
+  --color-rattan-2:oklch(0.66 0.07 70);
+  --color-paper:oklch(0.975 0.01 85);
+  --color-ink:oklch(0.25 0.04 280);
+  --color-muted:oklch(0.48 0.03 280);
+  --font-display:"Marcellus",Georgia,serif;
+  --font-body:"Mulish",system-ui,sans-serif;
+  --space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2.5rem;--space-5:4rem;--space-6:6rem;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:400 1.04rem/1.6 var(--font-body)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--color-orchid);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2*var(--space-3));margin-inline:auto}
+.demo{font-size:.88rem;text-align:center;padding:.55rem var(--space-2);background:var(--color-night);color:var(--color-moon)}
+.moon{position:fixed;right:18px;top:64px;width:54px;height:54px;z-index:6;filter:drop-shadow(0 0 12px oklch(0.95 0.03 90 / .5));pointer-events:none}
+.hero{background:var(--color-night);color:var(--color-moon)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-4);align-items:center;padding:var(--space-4) 0 var(--space-5)}
+.name{font-family:var(--font-display);font-size:1.5rem;letter-spacing:.08em;margin:0 0 var(--space-2)}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2.3rem,4.8vw,3.8rem);line-height:1.08;margin:0 0 var(--space-2)}
+.hero p{margin:0 0 var(--space-3);opacity:.82;max-width:38ch}
+.btns{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.btn{display:inline-block;padding:.8rem 1.3rem;border-radius:999px;background:var(--color-moon);color:var(--color-night);font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.hero img{border-radius:var(--radius);width:100%;aspect-ratio:3/2;object-fit:cover}
+.rate{font-size:.88rem;opacity:.7;margin-top:var(--space-3)}
+
+section{padding:var(--space-5) 0}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.12;margin:0 0 var(--space-2)}
+.lede{color:var(--color-muted);max-width:52ch;margin:0 0 var(--space-4)}
+.time{font-size:.9rem;font-weight:700;color:var(--color-orchid);letter-spacing:.04em;margin:0 0 .4rem}
+
+/* rattan mats */
+.mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3) var(--space-2)}
+.mat{margin:0;text-align:center}
+.mat .ring{position:relative;aspect-ratio:1;border-radius:50%;padding:9%;background:
+  repeating-conic-gradient(var(--color-rattan) 0 6deg,var(--color-rattan-2) 6deg 7deg),
+  var(--color-rattan);box-shadow:inset 0 0 0 4px var(--color-rattan-2)}
+.mat .ring::before{content:"";position:absolute;inset:5%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 6px,oklch(0.6 0.07 70 / .35) 6px 7px);pointer-events:none}
+.mat img{position:relative;border-radius:50%;width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 6px 14px oklch(0 0 0 / .25)}
+.mat figcaption{font-family:var(--font-display);font-size:1.1rem;margin-top:.6rem}
+.js .mat .ring{transform:rotate(-30deg) scale(.92);opacity:0;transition:transform .9s cubic-bezier(.2,.9,.3,1.1),opacity .5s}
+.js .on .mat .ring{transform:none;opacity:1}
+
+.vegan{background:oklch(0.93 0.04 140)}
+.vegan .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:var(--space-5);align-items:center}
+.vegan .mat{max-width:340px}
+.list{columns:2;column-gap:var(--space-4);list-style:none;margin:0;padding:0}
+.list li{padding:.4rem 0;border-bottom:1px solid oklch(0.25 0.04 280 / .12);break-inside:avoid}
+
+.evening{background:var(--color-night);color:var(--color-moon)}
+.evening .lede{color:oklch(0.95 0.03 90 / .78)}
+.evening .time{color:var(--color-rattan)}
+.evening .pics{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-2);margin-top:var(--space-3)}
+.evening .pics img{border-radius:var(--radius);width:100%;aspect-ratio:3/2;object-fit:cover}
+
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+.visit .btn{background:var(--color-night);color:var(--color-moon)}
+.visit .btn.ghost{background:transparent;color:var(--color-night)}
+.visit dl{margin:0;background:oklch(1 0 0);border-radius:var(--radius);padding:var(--space-3);box-shadow:0 0 0 1px oklch(0.25 0.04 280 / .1)}
+.visit dt{font-family:var(--font-display);margin-top:var(--space-2)}
+.visit dt:first-child{margin-top:0}
+.visit dd{margin:0;color:var(--color-muted)}
+footer{padding:var(--space-4) 0 var(--space-6);font-size:.86rem;color:var(--color-muted);text-align:center}
+footer p{margin:.3rem 0}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:1px;background:var(--color-night);z-index:5}
+.bar a{flex:1;text-align:center;padding:.95rem .5rem;background:var(--color-night);color:var(--color-moon);text-decoration:none;font-weight:700}
+.bar a:first-child{background:var(--color-moon);color:var(--color-night)}
+@media (max-width:900px){
+  .hero .wrap,.vegan .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .mats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .list{columns:1}
+  .evening .pics{grid-template-columns:minmax(0,1fr)}
+  .moon{top:auto;bottom:130px;right:14px;width:42px;height:42px}
+  .bar{display:flex}
+  body .i18n{bottom:4.6rem}
+  footer{padding-bottom:7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .mat .ring{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="demo">Sample website made for Luna Hut. Not live yet; nothing here is final.</div>
+<svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="oklch(0.33 0.06 285)" stroke="oklch(0.95 0.03 90 / .5)" stroke-width="2"/><path id="lit" fill="oklch(0.95 0.03 90)" d=""/></svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="name">LUNA HUT</p>
+      <h1>A family Thai kitchen in Maenam</h1>
+      <p>Fresh seafood, vegan dishes and breakfast, cooked to order. Every day, 10:30 to 21:30.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Luna+Hut+Maenam+Koh+Samui">Directions</a>
+        <a class="btn ghost" href="#menu">See the dishes</a>
+        <a class="btn ghost" href="tel:+66620641199">Call</a>
+      </div>
+      <p class="rate">4.9 on Google Maps from 318 reviews (Dec 2026).</p>
+    </div>
+    <img src="img/garden.jpg" width="1300" height="867" alt="Luna Hut's thatched garden front with plants and flowers">
+  </div>
+</header>
+
+<section class="day" id="menu">
+  <div class="wrap">
+    <p class="time">From 10:30</p>
+    <h2>Lunch on the mats</h2>
+    <p class="lede">Thai classics and fresh seafood, served on woven rattan with an orchid on the side.</p>
+    <div class="mats">
+      <figure class="mat"><div class="ring"><img src="img/prawns.jpg" width="700" height="700" alt="Grilled king prawns with salad and dipping sauce" loading="lazy"></div><figcaption>King prawns</figcaption></figure>
+      <figure class="mat"><div class="ring"><img src="img/somtam.jpg" width="700" height="700" alt="Papaya salad with tomatoes and cucumber" loading="lazy"></div><figcaption>Papaya salad</figcaption></figure>
+      <figure class="mat"><div class="ring"><img src="img/padthai.jpg" width="700" height="700" alt="Pad thai with prawns" loading="lazy"></div><figcaption>Pad thai</figcaption></figure>
+      <figure class="mat"><div class="ring"><img src="img/curry.jpg" width="700" height="700" alt="A curry with potatoes and rice" loading="lazy"></div><figcaption>Curry with rice</figcaption></figure>
+      <figure class="mat"><div class="ring"><img src="img/tuna.jpg" width="700" height="700" alt="Seared tuna with potatoes and salad" loading="lazy"></div><figcaption>Seared tuna</figcaption></figure>
+      <figure class="mat"><div class="ring"><img src="img/fish.jpg" width="700" height="700" alt="A whole fish with sauces and salad" loading="lazy"></div><figcaption>Fresh fish</figcaption></figure>
+      <figure class="mat"><div class="ring"><img src="img/rolls.jpg" width="700" height="700" alt="Fresh spring rolls with dipping sauce" loading="lazy"></div><figcaption>Fresh spring rolls</figcaption></figure>
+      <figure class="mat"><div class="ring"><img src="img/breakfast.jpg" width="700" height="700" alt="Breakfast with eggs, bacon, toast and beans" loading="lazy"></div><figcaption>Breakfast</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="vegan">
+  <div class="wrap">
+    <figure class="mat"><div class="ring"><img src="img/vegan.jpg" width="700" height="700" alt="A plate with eggs, avocado, potatoes, greens and tomatoes" loading="lazy"></div></figure>
+    <div>
+      <h2>More from our menu</h2>
+      <p class="lede">Vegan and vegetarian dishes are on the menu too. Some favourites:</p>
+      <ul class="list">
+        <li>Green curry</li><li>Massaman curry</li><li>Papaya salad</li><li>Pineapple rice</li>
+        <li>Garlic and pepper</li><li>Smoked duck salad</li><li>Barracuda with mashed potatoes</li><li>Fried calamari</li>
+        <li>Garlic bread</li><li>Mango smoothie</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="evening">
+  <div class="wrap">
+    <p class="time">Until 21:30</p>
+    <h2>Dinner under the lights</h2>
+    <p class="lede">Beer, wine and cocktails in the evening, and a dessert to finish.</p>
+    <div class="pics">
+      <img src="img/night.jpg" width="1300" height="867" alt="The restaurant at night with lights in the garden" loading="lazy">
+      <img src="img/room.jpg" width="1000" height="667" alt="Tables with purple cloths under the roof" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <h2>Come and eat with us</h2>
+      <p class="lede">On the main road in Maenam. Takeaway and delivery too.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Luna+Hut+Maenam+Koh+Samui">Open in Google Maps</a>
+        <a class="btn ghost" href="tel:+66620641199">Call us</a>
+      </div>
+    </div>
+    <dl>
+      <dt>Address</dt><dd>26/5 Thawi Ratchaphakdi Road, Mae Nam, Koh Samui 84330</dd>
+      <dt>Hours</dt><dd>Every day, 10:30 to 21:30</dd>
+      <dt>Phone</dt><dd>062 064 1199</dd>
+    </dl>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Luna Hut, Maenam, Koh Samui.</p>
+    <p>Photos from Luna Hut's own Google Maps uploads. Dishes from their Google menu; details from Google Maps, December 2026.</p>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+66620641199">Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Luna+Hut+Maenam+Koh+Samui">Directions</a>
+  <a href="#menu">Menu</a>
+</nav>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var lit=document.getElementById('lit'),reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function phase(p){ /* p 0..1: new to full, lit from the right */
+    var r=46,k=Math.cos(Math.PI*p)*r; /* terminator x-radius */
+    var sweep=p<.5?0:1;
+    lit.setAttribute('d','M50 4 A46 46 0 0 1 50 96 A'+Math.abs(k).toFixed(2)+' 46 0 0 '+(p<.5?0:1)+' 50 4Z');}
+  function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;phase(reduce?1:Math.max(.04,Math.min(1,scrollY/(h||1))))}
+  var t=false;window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(function(){t=false;onScroll()})}},{passive:true});onScroll();
+  var secs=document.querySelectorAll('.day,.vegan');
+  if(reduce||!('IntersectionObserver' in window)){secs.forEach(function(s){s.classList.add('on')});return}
+  secs.forEach(function(s){s.querySelectorAll('.ring').forEach(function(r,i){r.style.transitionDelay=(i*80)+'ms'})});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
+  secs.forEach(function(s){io.observe(s)});
+})();
+</script>
+<script src="th.js"></script>
+<script src="../i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+window.TH={
+"4.9 on Google Maps from 232 reviews (Dec 2026).":"คะแนน 4.9 บน Google Maps จาก 232 รีวิว (ธันวาคม 2026)",
+"Home-style Thai food in Lamai":"อาหารไทยรสมือแม่ที่ละไม",
+"Massaman, tom yum, green curry and fried fish, cooked by our chef. Every day, 9:00 to 23:30.":"มัสมั่น ต้มยำ แกงเขียวหวาน และปลาทอด ฝีมือเชฟของเรา เปิดทุกวัน 9:00 ถึง 23:30",
+"See the dishes":"ดูเมนู",
+"From our kitchen":"จากครัวของเรา","A few plates, photographed by us.":"บางจานที่เราถ่ายเอง",
+"Fried fish":"ปลาทอด","whole, with a fresh topping":"ทั้งตัว ราดหน้าสด ๆ","Coconut soup":"ต้มข่า","tom kha, with chicken":"ต้มข่าไก่",
+"Fish salad":"ยำปลา","with fresh herbs":"กับสมุนไพรสด","Spring rolls":"ปอเปี๊ยะทอด","vegetable, with sweet chili":"ไส้ผัก กับน้ำจิ้มไก่",
+"From the grill":"จากเตาถ่าน","skewers over charcoal":"ไม้เสียบย่างบนเตาถ่าน","Mango and sticky rice":"ข้าวเหนียวมะม่วง",
+"From our menu":"จากเมนูของเรา","Guests mention our massaman the most. Tell us how spicy you like it.":"ลูกค้าพูดถึงมัสมั่นของเรามากที่สุด บอกระดับความเผ็ดได้เลย",
+"Curry and soup":"แกงและต้ม","Massaman curry":"แกงมัสมั่น","Green curry":"แกงเขียวหวาน","also with fried fish":"มีแบบปลาทอดด้วย",
+"Tom yum":"ต้มยำ","seafood":"ทะเล","Coconut milk soup with chicken":"ต้มข่าไก่","tom kha":"ต้มข่า","Fried fish soup with rice":"ข้าวต้มปลาทอด",
+"Wok and noodles":"ผัดและเส้น","Spicy minced pork with Thai basil":"กะเพราหมูสับ","Stir-fried garlic pork":"หมูผัดกระเทียม",
+"Fried chicken with garlic":"ไก่ทอดกระเทียม","Fried prawns with chili sauce":"กุ้งทอดซอสพริก","Glass noodles with prawns":"วุ้นเส้นผัดกุ้ง",
+"Pad thai":"ผัดไทย","seafood or tofu":"ทะเลหรือเต้าหู้","Stir-fried vegetables with oyster sauce":"ผัดผักน้ำมันหอย",
+"To share":"ของทานเล่น","Chicken satay":"สะเต๊ะไก่","Vegetable spring rolls":"ปอเปี๊ยะผัก","Banana shake":"กล้วยปั่น",
+"Ask us for today's prices. Cold beer too.":"สอบถามราคาได้ที่ร้าน มีเบียร์เย็นด้วย",
+"Open late":"เปิดถึงดึก","An open-air room with string lights, a garden, and the kitchen going until 23:30.":"ร้านแบบเปิดโล่ง ไฟประดับ มีสวน และครัวเปิดถึง 23:30",
+"Come and eat":"มาทานด้วยกัน","In Lamai. Takeaway too.":"อยู่ที่ละไม สั่งกลับบ้านได้",
+"122/113 Maret, Lamai, Koh Samui 84310":"122/113 มะเร็ต ละไม เกาะสมุย 84310","Every day, 9:00 to 23:30":"ทุกวัน 9:00 ถึง 23:30",
+"Phet Tabtim, Lamai, Koh Samui.":"เพชรทับทิม ละไม เกาะสมุย",
+"Photos from Phet Tabtim's own Google Maps uploads. Dishes from their Google menu and reviews, December 2026.":"ภาพจากที่ร้านเพชรทับทิมอัปโหลดบน Google Maps รายการอาหารจากเมนูและรีวิวบน Google ธันวาคม 2026"
+};

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>wanngram, Maenam</title>
+<meta name="description" content="Brunch, wine and casual fine dining in Maenam, Koh Samui. Every day 11:00 to 22:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* hallmark: shape "a quiet room" — the framed lowercase wordmark, the green room, then the plates one course at a time in a slow sideways row, then the printed menu as three columns with their own marks (chef's pick, vegetarian, spicy)
+   theme custom "green room" from their dining room: deep green walls, brass, white plates, leaf shadows
+   dynamic: a leaf shadow drifts slowly across the first photo, like the light in their own pictures; courses slide in sideways
+   critique: prices from their printed menu (7% VAT included, 10% service not included); the signature coconut cake guests mention is not on that menu, so it is named without a price */
+:root{
+  --color-green:oklch(0.3 0.045 165);
+  --color-green-2:oklch(0.38 0.05 165);
+  --color-paper:oklch(0.98 0.004 120);
+  --color-stone:oklch(0.93 0.008 110);
+  --color-brass:oklch(0.72 0.08 85);
+  --color-ink:oklch(0.22 0.02 165);
+  --color-muted:oklch(0.48 0.02 165);
+  --color-rule:oklch(0.22 0.02 165 / .14);
+  --font:"Jost",system-ui,sans-serif;
+  --space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2.5rem;--space-5:4rem;--space-6:6rem;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:300 1.05rem/1.7 var(--font)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--color-brass);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2*var(--space-3));margin-inline:auto}
+.demo{font-size:.86rem;text-align:center;padding:.55rem var(--space-2);background:var(--color-ink);color:var(--color-paper)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:var(--space-3) 0}
+.mark{display:inline-block;border:1px solid currentColor;padding:.55rem 1.1rem .45rem;line-height:1.05;font-weight:400;letter-spacing:.32em;font-size:1rem;text-decoration:none}
+.top nav{display:flex;gap:var(--space-3);font-size:.92rem;letter-spacing:.08em}
+.top nav a{text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--space-4);align-items:center;padding-bottom:var(--space-5)}
+.kind{font-size:.95rem;letter-spacing:.14em;color:var(--color-muted);margin:0 0 var(--space-2)}
+h1{font-weight:300;font-size:clamp(2.2rem,4.2vw,3.6rem);line-height:1.05;margin:0 0 var(--space-3);letter-spacing:-.01em}
+.hero p{margin:0 0 var(--space-3);color:var(--color-muted);max-width:36ch}
+.btns{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.btn{display:inline-block;padding:.85rem 1.5rem;background:var(--color-green);color:var(--color-paper);font-weight:400;letter-spacing:.06em;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.shade{position:relative;overflow:hidden}
+.shade img{width:100%;aspect-ratio:4/5;max-height:66vh;object-fit:cover}
+.shade::after{content:"";position:absolute;inset:-20%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='%23000'%3E%3Cpath d='M60 40q60 20 40 120q-50-30-40-120z'/%3E%3Cpath d='M180 10q70 40 20 140q-40-60-20-140z'/%3E%3Cpath d='M300 80q60 50 0 130q-30-70 0-130z'/%3E%3Cpath d='M90 220q80 0 70 100q-60-30-70-100z'/%3E%3Cpath d='M240 250q70 30 30 120q-50-50-30-120z'/%3E%3C/g%3E%3C/svg%3E") 0 0/60% auto;opacity:.16;mix-blend-mode:multiply;filter:blur(6px);pointer-events:none;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-4%,-3%) rotate(-2deg)}to{transform:translate(6%,4%) rotate(3deg)}}
+.rate{font-size:.88rem;color:var(--color-muted);margin-top:var(--space-3)}
+
+section{padding:var(--space-5) 0}
+h2{font-weight:300;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.1;margin:0 0 var(--space-2)}
+.lede{color:var(--color-muted);max-width:52ch;margin:0 0 var(--space-4)}
+
+.room{background:var(--color-green);color:var(--color-paper)}
+.room .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--space-4);align-items:center}
+.room img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.room .lede{color:oklch(0.98 0.004 120 / .75)}
+
+.courses .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,30%);gap:var(--space-3);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--space-2);scrollbar-width:thin}
+.courses figure{margin:0;scroll-snap-align:start}
+.courses img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.courses figcaption{padding-top:.7rem}
+.courses figcaption b{display:block;font-weight:400;font-size:1.15rem}
+.courses figcaption span{font-size:.92rem;color:var(--color-muted)}
+.js .courses figure{opacity:0;transform:translateX(40px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .courses.on figure{opacity:1;transform:none}
+.hint{font-size:.85rem;color:var(--color-muted);margin-top:var(--space-1)}
+
+.menu{background:var(--color-stone)}
+.menu .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+.menu h3{font-weight:400;font-size:1.35rem;margin:0 0 var(--space-2);padding-bottom:.4rem;border-bottom:1px solid var(--color-ink)}
+.it{padding:.45rem 0}
+.it div{display:flex;justify-content:space-between;gap:var(--space-2);font-weight:400}
+.it div span:last-child{white-space:nowrap}
+.it p{margin:0;font-size:.88rem;color:var(--color-muted);font-style:italic;line-height:1.45}
+.m{font-size:.72rem;letter-spacing:.06em;border:1px solid currentColor;border-radius:999px;padding:0 .4rem;margin-left:.35rem;vertical-align:2px;font-style:normal}
+.key{display:flex;flex-wrap:wrap;gap:var(--space-3);font-size:.88rem;color:var(--color-muted);margin-top:var(--space-4)}
+
+.sweet .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:var(--space-5);align-items:center}
+.sweet img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+.visit{background:var(--color-green);color:var(--color-paper)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+.visit .btn{background:var(--color-paper);color:var(--color-green)}
+.visit dl{margin:0;border-top:1px solid oklch(0.98 0.004 120 / .4)}
+.visit dt{font-weight:400;letter-spacing:.1em;margin-top:var(--space-2);font-size:.9rem}
+.visit dd{margin:0;opacity:.8}
+footer{background:var(--color-green);color:oklch(0.98 0.004 120 / .6);padding:var(--space-3) 0 var(--space-6);font-size:.85rem;text-align:center}
+footer p{margin:.3rem 0}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:1px;background:var(--color-green);z-index:5}
+.bar a{flex:1;text-align:center;padding:.95rem .5rem;background:var(--color-green);color:var(--color-paper);text-decoration:none;letter-spacing:.05em}
+.bar a:first-child{background:var(--color-paper);color:var(--color-green)}
+@media (max-width:900px){
+  .top nav{display:none}
+  .hero,.room .wrap,.sweet .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .menu .cols{grid-template-columns:minmax(0,1fr)}
+  .courses .rail{grid-auto-columns:78%}
+  .bar{display:flex}
+  body .i18n{bottom:4.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .courses figure{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">Sample website made for wanngram. Not live yet; nothing here is final.</div>
+
+<header class="wrap">
+  <div class="top">
+    <a class="mark" href="#" aria-label="wanngram">wann<br>gram</a>
+    <nav aria-label="Sections"><a href="#courses">Plates</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Thai flavours, local seafood, a quiet room in Maenam</h1>
+      <p>Brunch, wine and casual fine dining: Samui sea urchin, slipper lobster and khao soi. Every day, 11:00 to 22:00.</p>
+      <div class="btns">
+        <a class="btn" href="tel:+66811423162">Call to book</a>
+        <a class="btn ghost" href="#menu">See the menu</a>
+      </div>
+      <p class="rate">4.9 on Google Maps from 448 reviews (Dec 2026).</p>
+    </div>
+    <div class="shade"><img src="img/risotto.jpg" width="900" height="1125" alt="Shrimp risotto topped with a grilled tiger prawn, with a leaf shadow across the plate"></div>
+  </div>
+</header>
+
+<section class="room">
+  <div class="wrap">
+    <img src="img/room.jpg" width="1400" height="933" alt="The dining room with green walls, a long table, chess sets and antique mirrors" loading="lazy">
+    <div>
+      <h2>The green room</h2>
+      <p class="lede">Green walls, old mirrors, chess sets on the table, and seats outside. Come for a long lunch or a slow dinner.</p>
+    </div>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <div class="wrap">
+    <h2>A course at a time</h2>
+    <p class="lede">A few of the plates guests come back for.</p>
+    <div class="rail">
+      <figure><img src="img/khaosoi.jpg" width="900" height="1125" alt="Khao soi noodles lifted from the bowl with a spoon" loading="lazy"><figcaption><b>Khao soi</b><span>Northern Thai noodle, beef shank or chicken thigh</span></figcaption></figure>
+      <figure><img src="img/eggplant.jpg" width="900" height="1125" alt="Grilled eggplant with flowers in a white bowl" loading="lazy"><figcaption><b>Butter eggplant</b><span>Slow grilled, butter and soy, truffle oil, pecorino</span></figcaption></figure>
+      <figure><img src="img/duck.jpg" width="900" height="1125" alt="Sliced duck breast with roasted potatoes and rosemary" loading="lazy"><figcaption><b>Duck breast</b><span>With roasted potato and rosemary</span></figcaption></figure>
+      <figure><img src="img/beef.jpg" width="900" height="1125" alt="Sliced beef with fresh herbs" loading="lazy"><figcaption><b>Australian beef</b><span>Sliced, with fresh herbs</span></figcaption></figure>
+      <figure><img src="img/benedict.jpg" width="900" height="1125" alt="Eggs benedict with capers and spinach salad" loading="lazy"><figcaption><b>Benedict</b><span>Smoked salmon, avocado, hollandaise, sourdough</span></figcaption></figure>
+      <figure><img src="img/burger.jpg" width="900" height="1125" alt="A burger with melted cheese and caramelised onion" loading="lazy"><figcaption><b>Royale burger</b><span>Australian angus, aged cheese, jalapeño sauce</span></figcaption></figure>
+      <figure><img src="img/cocktail.jpg" width="900" height="1125" alt="A coffee cocktail being garnished" loading="lazy"><figcaption><b>At the bar</b><span>Cocktails and wine</span></figcaption></figure>
+    </div>
+    <p class="hint">Swipe or scroll sideways for more.</p>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>The menu</h2>
+    <p class="lede">Prices in baht, 7% VAT included, 10% service charge not included.</p>
+    <div class="cols">
+      <div>
+        <h3>Brunch</h3>
+        <div class="it"><div><span>Benedict</span><span>280</span></div><p>Smoked salmon, avocado, hollandaise, on sourdough</p></div>
+        <div class="it"><div><span>Poached on mushroom<span class="m">v</span><span class="m">chef</span></span><span>290</span></div><p>Wild mushrooms, poached eggs, butter toast</p></div>
+        <div class="it"><div><span>Cream crown pancake</span><span>260</span></div><p>Mango, blueberries, French cream, longan flower honey</p></div>
+        <div class="it"><div><span>Avocado on toast<span class="m">v</span></span><span>320</span></div><p>Olive oil toast, avocado, tomato, balsamic, lemon</p></div>
+        <div class="it"><div><span>Royale burger<span class="m">chef</span></span><span>450</span></div><p>Homemade bun, aged cheese, Australian angus</p></div>
+        <div class="it"><div><span>Rib wrap<span class="m">chef</span></span><span>340</span></div><p>Slow cooked pork ribs, BBQ sauce, sweet corn</p></div>
+        <div class="it"><div><span>Yakiniku don</span><span>780</span></div><p>Australian rib-eye, portobello, Japanese onion sauce</p></div>
+      </div>
+      <div>
+        <h3>To start</h3>
+        <div class="it"><div><span>Butter eggplant<span class="m">v</span><span class="m">chef</span></span><span>240</span></div><p>Butter and soy, truffle oil, pecorino</p></div>
+        <div class="it"><div><span>Ruby salad<span class="m">v</span></span><span>340</span></div><p>Grilled pumpkin, bell pepper, zucchini, pomegranate</p></div>
+        <div class="it"><div><span>Baked shellfish</span><span>540</span></div><p>Scallop, mussel and local oyster in white wine cream</p></div>
+        <div class="it"><div><span>Harvested sea<span class="m">chef</span></span><span>420</span></div><p>Hokkaido scallop on Japanese sweet potato</p></div>
+        <div class="it"><div><span>Low tide<span class="m">chef</span></span><span>420</span></div><p>Raw fjord trout, sweet shrimp, Hokkaido scallop</p></div>
+        <div class="it"><div><span>Ocean weave</span><span>320</span></div><p>Raw Samui garfish, lime and soy</p></div>
+        <div class="it"><div><span>Pumpkin soup and white clam</span><span>320</span></div><p>Local pumpkin, Thai gulf white clams</p></div>
+      </div>
+      <div>
+        <h3>Main course</h3>
+        <div class="it"><div><span>Fettu uni<span class="m">chef</span></span><span>520</span></div><p>Fettuccine, Samui sea urchin, cacao ponzu cream</p></div>
+        <div class="it"><div><span>Butter squash gnocchi lobster<span class="m">chef</span></span><span>960</span></div><p>Hand-rolled gnocchi, grilled local slipper lobster</p></div>
+        <div class="it"><div><span>Shell risotto<span class="m">chef</span></span><span>580</span></div><p>Diced shrimp, grilled tiger prawn</p></div>
+        <div class="it"><div><span>Khao soi beef / chicken<span class="m">chef</span></span><span>540 / 320</span></div><p>Slow cooked Australian shank or chicken thigh</p></div>
+        <div class="it"><div><span>Massamun macadamia<span class="m">spicy</span></span><span>580</span></div><p>With mashed macadamia potato</p></div>
+        <div class="it"><div><span>Seabass rose sauce</span><span>480</span></div><p>Steamed sea bass, butter pumpkin</p></div>
+        <div class="it"><div><span>Wagyu Thai chimichurri<span class="m">chef</span></span><span>1000–1200</span></div><p>Thai wagyu MB8/9, mashed potato</p></div>
+      </div>
+    </div>
+    <p class="key"><span><span class="m">chef</span> chef recommended</span><span><span class="m">v</span> vegetarian</span><span><span class="m">spicy</span> spicy</span></p>
+  </div>
+</section>
+
+<section class="sweet">
+  <div class="wrap">
+    <img src="img/window.jpg" width="900" height="1125" alt="A small table by the window with wooden blinds and plants" loading="lazy">
+    <div>
+      <h2>Save room for coconut cake</h2>
+      <p class="lede">Our signature coconut cake is the dessert guests talk about most. Ask for it with a coffee by the window.</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <h2>Book a table</h2>
+      <p class="lede" style="color:oklch(0.98 0.004 120 / .8)">Call or message us. Takeaway too.</p>
+      <div class="btns">
+        <a class="btn" href="tel:+66811423162">Call 081 142 3162</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=wanngram+Maenam+Koh+Samui">Directions</a>
+        <a class="btn ghost" href="https://www.facebook.com/wanngram/">Facebook</a>
+      </div>
+    </div>
+    <dl>
+      <dt>Address</dt><dd>53 Mae Nam Soi 5, Koh Samui 84330</dd>
+      <dt>Hours</dt><dd>Every day, 11:00 to 22:00</dd>
+      <dt>Phone</dt><dd>081 142 3162</dd>
+    </dl>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>wanngram, Maenam, Koh Samui.</p>
+    <p>Photos from wanngram's own Google Maps uploads. Prices from their printed menu; details from Google Maps, December 2026.</p>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+66811423162">Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=wanngram+Maenam+Koh+Samui">Directions</a>
+  <a href="#menu">Menu</a>
+</nav>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var c=document.querySelector('.courses');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){c.classList.add('on');return}
+  c.querySelectorAll('figure').forEach(function(f,i){f.style.transitionDelay=(i*90)+'ms'});
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){c.classList.add('on');io.disconnect()}},{threshold:.15});io.observe(c);
+})();
+</script>
+<script src="th.js"></script>
+<script src="../i18n.js"></script>
+</body>
+</html>

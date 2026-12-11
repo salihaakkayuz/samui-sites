@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phet Tabtim, Lamai</title>
+<meta name="description" content="Home-style Thai food in Lamai, Koh Samui: massaman, tom yum, green curry and fried fish. Every day 9:00 to 23:30.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Bai+Jamjuree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* hallmark: shape "cut like a ruby" — the name means diamond-ruby, so the first screen is a faceted gem made of their own food photos; then the dishes guests name most, ranked; then the open-air room at night
+   theme custom "ruby and grass" from the name and the room: ruby red, deep wine, the green grass mat, warm string lights
+   dynamic: the gem's facets fly in and settle on load; a glint runs across the gem now and then
+   critique: no prices were found, so none are shown; dishes are only those on their Google menu; photos with guests' faces are left out */
+:root{
+  --color-ruby:oklch(0.5 0.19 18);
+  --color-ruby-2:oklch(0.62 0.2 20);
+  --color-wine:oklch(0.26 0.08 15);
+  --color-grass:oklch(0.55 0.14 145);
+  --color-light:oklch(0.86 0.12 85);
+  --color-cream:oklch(0.975 0.012 60);
+  --color-ink:oklch(0.25 0.05 15);
+  --color-muted:oklch(0.48 0.05 20);
+  --font-display:"Chonburi",Georgia,serif;
+  --font-body:"Bai Jamjuree",system-ui,sans-serif;
+  --space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2.5rem;--space-5:4rem;--space-6:6rem;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-cream);color:var(--color-ink);font:400 1.05rem/1.6 var(--font-body)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--color-light);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2*var(--space-3));margin-inline:auto}
+.demo{font-size:.88rem;text-align:center;padding:.55rem var(--space-2);background:var(--color-wine);color:var(--color-cream)}
+.hero{background:var(--color-wine);color:var(--color-cream)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-4);align-items:center;padding:var(--space-4) 0 var(--space-5)}
+.name{font-family:var(--font-display);font-size:1.4rem;color:var(--color-ruby-2);margin:0 0 var(--space-2)}
+.name span{display:block;font-family:var(--font-body);font-size:1rem;color:oklch(0.975 0.012 60 / .7)}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.15;margin:0 0 var(--space-2)}
+.hero p{margin:0 0 var(--space-3);opacity:.85;max-width:38ch}
+.btns{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.btn{display:inline-block;padding:.8rem 1.3rem;border-radius:999px;background:var(--color-ruby-2);color:var(--color-cream);font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.rate{font-size:.88rem;opacity:.7;margin-top:var(--space-3)}
+.gem{position:relative;aspect-ratio:1;width:100%;max-width:520px;margin-inline:auto}
+.gem .f{position:absolute;inset:0;background-size:cover;background-position:center}
+.f1{clip-path:polygon(50% 0,80% 18%,50% 36%,20% 18%);background-image:url(img/fish.jpg)}
+.f2{clip-path:polygon(20% 18%,50% 36%,30% 62%,0 40%);background-image:url(img/tomkha.jpg)}
+.f3{clip-path:polygon(80% 18%,100% 40%,70% 62%,50% 36%);background-image:url(img/mango.jpg)}
+.f4{clip-path:polygon(50% 36%,70% 62%,50% 100%,30% 62%);background-image:url(img/fishsalad.jpg)}
+.f5{clip-path:polygon(0 40%,30% 62%,50% 100%);background-image:url(img/grill.jpg)}
+.f6{clip-path:polygon(100% 40%,50% 100%,70% 62%);background-image:url(img/springroll.jpg)}
+.gem .edges{position:absolute;inset:0;width:100%;height:100%}
+.gem::after{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,80% 18%,100% 40%,50% 100%,0 40%,20% 18%);background:linear-gradient(110deg,transparent 40%,oklch(1 0 0 / .5) 50%,transparent 60%) -150% 0/300% 100% no-repeat;pointer-events:none}
+.js .gem::after{animation:glint 6s 1.6s ease-in-out infinite}
+@keyframes glint{0%,60%{background-position:-150% 0}80%,100%{background-position:150% 0}}
+.js .gem .f{opacity:0;transform:var(--from) scale(.9);transition:opacity .6s,transform .9s cubic-bezier(.2,1.2,.3,1)}
+.js .gem.on .f{opacity:1;transform:none}
+.f1{--from:translateY(-40px)}.f2{--from:translate(-40px,-10px)}.f3{--from:translate(40px,-10px)}.f4{--from:translateY(30px)}.f5{--from:translate(-40px,30px)}.f6{--from:translate(40px,30px)}
+
+section{padding:var(--space-5) 0}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;margin:0 0 var(--space-2);color:var(--color-ruby)}
+.lede{color:var(--color-muted);max-width:50ch;margin:0 0 var(--space-4)}
+.ranked{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
+.ranked figure{margin:0}
+.ranked img{border-radius:var(--radius);width:100%;aspect-ratio:4/5;object-fit:cover}
+.ranked figcaption{display:flex;gap:.7rem;align-items:baseline;margin-top:.6rem}
+.ranked figcaption b{font-family:var(--font-display);font-weight:400;font-size:1.6rem;color:var(--color-ruby-2);line-height:1}
+.ranked figcaption span{font-weight:700}
+.ranked figcaption small{display:block;font-weight:400;color:var(--color-muted)}
+.menu{background:var(--color-grass);color:var(--color-cream)}
+.menu h2{color:var(--color-cream)}
+.menu .lede{color:oklch(0.975 0.012 60 / .85)}
+.slip{background:var(--color-cream);color:var(--color-ink);border-radius:var(--radius);padding:var(--space-3) var(--space-4);columns:2;column-gap:var(--space-5);box-shadow:0 20px 40px -24px oklch(0 0 0 / .5)}
+.slip h3{font-family:var(--font-display);font-weight:400;color:var(--color-ruby);font-size:1.2rem;margin:0 0 .4rem;break-after:avoid}
+.slip ul{list-style:none;margin:0 0 var(--space-3);padding:0;break-inside:avoid}
+.slip li{padding:.35rem 0;border-bottom:1px dashed oklch(0.25 0.05 15 / .2)}
+.slip li small{color:var(--color-muted)}
+.menu .note{margin-top:var(--space-3);font-size:.95rem}
+.night{background:var(--color-wine);color:var(--color-cream)}
+.night .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--space-4);align-items:center}
+.night h2{color:var(--color-light)}
+.night .lede{color:oklch(0.975 0.012 60 / .8)}
+.night img{border-radius:var(--radius);width:100%;aspect-ratio:3/2;object-fit:cover}
+.night .small{aspect-ratio:4/5}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+.visit .btn.ghost{color:var(--color-ruby)}
+.visit dl{margin:0;background:oklch(1 0 0);border-radius:var(--radius);padding:var(--space-3);box-shadow:0 0 0 1px oklch(0.25 0.05 15 / .1)}
+.visit dt{font-family:var(--font-display);color:var(--color-ruby);margin-top:var(--space-2)}
+.visit dt:first-child{margin-top:0}
+.visit dd{margin:0;color:var(--color-muted)}
+footer{padding:var(--space-4) 0 var(--space-6);font-size:.86rem;color:var(--color-muted);text-align:center}
+footer p{margin:.3rem 0}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:1px;background:var(--color-wine);z-index:5}
+.bar a{flex:1;text-align:center;padding:.95rem .5rem;background:var(--color-wine);color:var(--color-cream);text-decoration:none;font-weight:700}
+.bar a:first-child{background:var(--color-ruby-2)}
+@media (max-width:900px){
+  .hero .wrap,.night .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .ranked{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .slip{columns:1;padding:var(--space-3)}
+  .gem{max-width:340px}
+  .bar{display:flex}
+  body .i18n{bottom:4.6rem}
+  footer{padding-bottom:7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .gem .f{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">Sample website made for Phet Tabtim. Not live yet; nothing here is final.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="name">Phet Tabtim<span lang="th">เพชรทับทิม</span></p>
+      <h1>Home-style Thai food in Lamai</h1>
+      <p>Massaman, tom yum, green curry and fried fish, cooked by our chef. Every day, 9:00 to 23:30.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Phet+Tabtim+Lamai+Koh+Samui">Directions</a>
+        <a class="btn ghost" href="#menu">See the dishes</a>
+        <a class="btn ghost" href="tel:+66832305589">Call</a>
+      </div>
+      <p class="rate">4.9 on Google Maps from 232 reviews (Dec 2026).</p>
+    </div>
+    <div class="gem" aria-label="Six of our dishes arranged like a cut ruby" role="img">
+      <div class="f f1"></div><div class="f f2"></div><div class="f f3"></div><div class="f f4"></div><div class="f f5"></div><div class="f f6"></div>
+      <svg class="edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="oklch(0.86 0.12 85 / .7)" stroke-width=".5"><path d="M50 0L80 18L100 40L50 100L0 40L20 18Z"/><path d="M20 18L50 36L80 18M0 40L30 62L50 36L70 62L100 40M30 62L50 100L70 62"/></g></svg>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>From our kitchen</h2>
+    <p class="lede">A few plates, photographed by us.</p>
+    <div class="ranked">
+      <figure><img src="img/fish.jpg" width="800" height="1000" alt="A whole fried fish topped with mango and chili" loading="lazy"><figcaption><b aria-hidden="true">◆</b><span>Fried fish<small>whole, with a fresh topping</small></span></figcaption></figure>
+      <figure><img src="img/tomkha.jpg" width="800" height="1000" alt="Coconut milk soup with chicken, galangal and coriander" loading="lazy"><figcaption><b aria-hidden="true">◆</b><span>Coconut soup<small>tom kha, with chicken</small></span></figcaption></figure>
+      <figure><img src="img/fishsalad.jpg" width="800" height="1000" alt="Fish salad with herbs" loading="lazy"><figcaption><b aria-hidden="true">◆</b><span>Fish salad<small>with fresh herbs</small></span></figcaption></figure>
+      <figure><img src="img/springroll.jpg" width="800" height="1000" alt="Fried spring rolls with sweet chili sauce" loading="lazy"><figcaption><b aria-hidden="true">◆</b><span>Spring rolls<small>vegetable, with sweet chili</small></span></figcaption></figure>
+      <figure><img src="img/grill.jpg" width="800" height="1000" alt="Skewers on a charcoal grill" loading="lazy"><figcaption><b aria-hidden="true">◆</b><span>From the grill<small>skewers over charcoal</small></span></figcaption></figure>
+      <figure><img src="img/mango.jpg" width="800" height="1000" alt="Mango with sticky rice on a banana leaf" loading="lazy"><figcaption><b aria-hidden="true">◆</b><span>Mango and sticky rice</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>From our menu</h2>
+    <p class="lede">Guests mention our massaman the most. Tell us how spicy you like it.</p>
+    <div class="slip">
+      <h3>Curry and soup</h3>
+      <ul>
+        <li>Massaman curry</li>
+        <li>Green curry <small>also with fried fish</small></li>
+        <li>Tom yum <small>seafood</small></li>
+        <li>Coconut milk soup with chicken <small>tom kha</small></li>
+        <li>Fried fish soup with rice</li>
+      </ul>
+      <h3>Wok and noodles</h3>
+      <ul>
+        <li>Spicy minced pork with Thai basil</li>
+        <li>Stir-fried garlic pork</li>
+        <li>Fried chicken with garlic</li>
+        <li>Fried prawns with chili sauce</li>
+        <li>Glass noodles with prawns</li>
+        <li>Pad thai <small>seafood or tofu</small></li>
+        <li>Stir-fried vegetables with oyster sauce</li>
+      </ul>
+      <h3>To share</h3>
+      <ul>
+        <li>Chicken satay</li>
+        <li>Vegetable spring rolls</li>
+        <li>Banana shake</li>
+      </ul>
+    </div>
+    <p class="note">Ask us for today's prices. Cold beer too.</p>
+  </div>
+</section>
+
+<section class="night">
+  <div class="wrap">
+    <img src="img/night.jpg" width="1300" height="867" alt="Phet Tabtim at night, lit up among the trees" loading="lazy">
+    <div>
+      <h2>Open late</h2>
+      <p class="lede">An open-air room with string lights, a garden, and the kitchen going until 23:30.</p>
+      <img class="small" src="img/hut.jpg" width="800" height="1000" alt="A small white garden hut with a table" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <h2>Come and eat</h2>
+      <p class="lede">In Lamai. Takeaway too.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Phet+Tabtim+Lamai+Koh+Samui">Open in Google Maps</a>
+        <a class="btn ghost" href="tel:+66832305589">Call us</a>
+      </div>
+    </div>
+    <dl>
+      <dt>Address</dt><dd>122/113 Maret, Lamai, Koh Samui 84310</dd>
+      <dt>Hours</dt><dd>Every day, 9:00 to 23:30</dd>
+      <dt>Phone</dt><dd>083 230 5589</dd>
+    </dl>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Phet Tabtim, Lamai, Koh Samui.</p>
+    <p>Photos from Phet Tabtim's own Google Maps uploads. Dishes from their Google menu and reviews, December 2026.</p>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+66832305589">Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Phet+Tabtim+Lamai+Koh+Samui">Directions</a>
+  <a href="#menu">Menu</a>
+</nav>
+<script>
+document.documentElement.classList.add('js');
+(function(){var g=document.querySelector('.gem');var fs=g.querySelectorAll('.f');fs.forEach(function(f,i){f.style.transitionDelay=(150+i*110)+'ms'});requestAnimationFrame(function(){requestAnimationFrame(function(){g.classList.add('on')})})})();
+</script>
+<script src="th.js"></script>
+<script src="../i18n.js"></script>
+</body>
+</html>
