@@ -1,0 +1,21 @@
+window.TH={
+"4.8 on Google Maps from 80 reviews (Dec 2026).":"คะแนน 4.8 บน Google Maps จาก 80 รีวิว (ธันวาคม 2026)",
+"The Forest Cafe & Restaurant":"เดอะ ฟอเรสท์ คาเฟ่ แอนด์ เรสเตอรองท์",
+"A family-run Thai cafe under a thatched roof in Bophut. Rice and noodle dishes from 60 baht, fresh fruit smoothies and Thai tea. Every day, 11:00 to 20:00.":"คาเฟ่อาหารไทยของครอบครัวใต้หลังคามุงจากที่บ่อผุด ข้าวและเส้นเริ่มต้น 60 บาท ผลไม้ปั่นสดและชาไทย เปิดทุกวัน 11:00 ถึง 20:00",
+"Single dish meals":"อาหารจานเดียว",
+"From our printed menu. Prices in baht; where there are two, the price depends on pork, chicken or shrimp.":"จากเมนูของร้าน ราคาเป็นบาท ถ้ามีสองราคา ขึ้นอยู่กับหมู ไก่ หรือกุ้ง",
+"Fried pork with garlic and pepper, with rice":"ข้าวหมูทอดกระเทียม","Fried shrimp with garlic and pepper, with rice":"ข้าวกุ้งทอดกระเทียม",
+"Holy basil stir-fry with rice":"ข้าวผัดกะเพรา","Pork, chicken or shrimp":"หมู ไก่ หรือกุ้ง","Pad see ew":"ผัดซีอิ๊ว",
+"Thai sukiyaki, soup or stir-fried":"สุกี้ น้ำหรือแห้ง","Fried egg or Thai omelette":"ไข่ดาวหรือไข่เจียว",
+"Tom yum, green curry, pad thai and mango sticky rice are on the menu too. Ask at the counter.":"มีต้มยำ แกงเขียวหวาน ผัดไทย และข้าวเหนียวมะม่วงด้วย ถามได้ที่เคาน์เตอร์",
+"From our kitchen":"จากครัวของเรา","Plates we cooked and photographed ourselves.":"อาหารที่เราทำและถ่ายรูปเอง",
+"Fruit on the counter":"ผลไม้บนเคาน์เตอร์","Cold drinks for a hot afternoon.":"เครื่องดื่มเย็น ๆ สำหรับบ่ายวันร้อน",
+"Fresh fruit smoothies":"ผลไม้ปั่นสด","Thai tea":"ชาไทย","Iced coffee":"กาแฟเย็น",
+"Under the thatch":"ใต้หลังคามุงจาก",
+"Wooden tables, tree stump stools and a roof of dried leaves, right by the road in Bophut.":"โต๊ะไม้ เก้าอี้ตอไม้ และหลังคาใบไม้แห้ง ริมถนนที่บ่อผุด",
+"In Bophut, Koh Samui. Look for the thatched roof and the log fence.":"ที่บ่อผุด เกาะสมุย สังเกตหลังคามุงจากและรั้วท่อนไม้",
+"1 Bo Phut, Koh Samui, Surat Thani 84320":"1 บ่อผุด เกาะสมุย สุราษฎร์ธานี 84320",
+"Every day, 11:00 to 20:00":"ทุกวัน 11:00 ถึง 20:00",
+"The Forest Cafe & Restaurant, Bophut, Koh Samui.":"เดอะ ฟอเรสท์ คาเฟ่ แอนด์ เรสเตอรองท์ บ่อผุด เกาะสมุย",
+"Photos from The Forest Cafe's own Google Maps uploads; prices from their printed menu; details from Google Maps, December 2026.":"ภาพจากที่ร้านอัปโหลดบน Google Maps ราคาจากเมนูของร้าน ข้อมูลจาก Google Maps ธันวาคม 2026"
+};

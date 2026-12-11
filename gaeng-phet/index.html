@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gaeng Phet Restaurant & Cooking Class, Chaweng</title>
+<meta name="description" content="A family Thai kitchen in Chaweng, Koh Samui, with curries, gluten-free options and Thai cooking classes. Every day from 11:00 to 23:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* hallmark: shape "pick your paste" — four curry pastes sit like dabs on a stone mortar; choosing one tints the whole section in that curry's colour and shows our own photo of it
+   theme custom "curry pastes" from the name (gaeng phet = red curry): chili red, coconut cream, green-curry green, turmeric yellow, panang rust
+   dynamic: section background and bowl swap with the chosen paste; the pestle taps once on load
+   critique: no printed prices were found, so the menu shows names only; cooking class times and prices are by phone */
+:root{
+  --color-chili:oklch(0.55 0.19 30);
+  --color-chili-2:oklch(0.42 0.15 28);
+  --color-cream:oklch(0.97 0.02 85);
+  --color-stone:oklch(0.62 0.01 60);
+  --color-ink:oklch(0.24 0.03 40);
+  --color-muted:oklch(0.47 0.03 40);
+  --paste-red:oklch(0.62 0.17 35);
+  --paste-green:oklch(0.72 0.12 125);
+  --paste-yellow:oklch(0.8 0.14 80);
+  --paste-panang:oklch(0.58 0.14 45);
+  --paste-jungle:oklch(0.55 0.13 50);
+  --font-display:"Fraunces",Georgia,serif;
+  --font-body:"Work Sans",system-ui,sans-serif;
+  --space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2.5rem;--space-5:4rem;--space-6:6rem;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-cream);color:var(--color-ink);font:400 1.04rem/1.6 var(--font-body)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px}
+.wrap{width:min(1140px,100% - 2*var(--space-3));margin-inline:auto}
+.demo{font-size:.88rem;text-align:center;padding:.55rem var(--space-2);background:var(--color-chili-2);color:var(--color-cream)}
+
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:var(--color-cream);isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,oklch(0.2 0.05 30 / .92),oklch(0.2 0.05 30 / .35) 55%,transparent)}
+.hero .wrap{padding:var(--space-5) 0 var(--space-4)}
+.thai{font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2rem);margin:0;opacity:.9}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(3rem,8vw,6rem);line-height:.95;margin:.2rem 0 var(--space-2)}
+.hero p{max-width:46ch;margin:0 0 var(--space-3)}
+.btns{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.btn{display:inline-block;padding:.8rem 1.3rem;border-radius:999px;background:var(--color-cream);color:var(--color-chili-2);font-weight:600;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.rate{font-size:.88rem;opacity:.8;margin-top:var(--space-2)}
+
+section{padding:var(--space-5) 0}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4vw,3rem);line-height:1.08;margin:0 0 var(--space-2)}
+.lede{color:var(--color-muted);max-width:54ch;margin:0 0 var(--space-4)}
+
+/* paste picker */
+.paste{--tint:var(--paste-red);background:color-mix(in oklch,var(--tint) 34%,var(--color-cream));transition:background .6s}
+.paste .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-5);align-items:center}
+.mortar{position:relative;width:min(380px,100%);aspect-ratio:1;margin-bottom:var(--space-3)}
+.mortar svg{width:100%;height:100%;overflow:visible}
+.pestle{transform-origin:70% 10%}
+.js .pestle{animation:tap 1.2s .4s ease-in-out both}
+@keyframes tap{0%{transform:rotate(-14deg) translateY(-30px)}55%{transform:rotate(0) translateY(6px)}75%{transform:translateY(-4px)}100%{transform:none}}
+.dabs{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.dabs button{display:flex;align-items:center;gap:.55rem;font:600 1rem var(--font-body);color:var(--color-ink);background:var(--color-cream);border:0;border-radius:999px;padding:.5rem 1rem .5rem .5rem;cursor:pointer;box-shadow:0 0 0 1.5px oklch(0.24 0.03 40 / .15);transition:transform .15s,box-shadow .15s}
+.dabs button::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 0 oklch(0 0 0 / .15)}
+.dabs button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--color-ink);transform:translateY(-2px)}
+.bowl{margin:0}
+.bowl img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 12px var(--color-cream),0 30px 50px oklch(0.3 0.05 40 / .3);transition:opacity .35s,transform .5s}
+.bowl.swap img{opacity:0;transform:rotate(-8deg) scale(.96)}
+.bowl figcaption{font-family:var(--font-display);font-size:1.6rem;text-align:center;margin-top:var(--space-3)}
+.bowl figcaption span{display:block;font-family:var(--font-body);font-size:.95rem;color:var(--color-muted)}
+
+.menu .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+.menu h3{font-family:var(--font-display);font-size:1.35rem;margin:0 0 var(--space-1);padding-bottom:.4rem;border-bottom:3px solid var(--color-chili)}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{padding:.45rem 0;border-bottom:1px solid oklch(0.24 0.03 40 / .1);display:flex;justify-content:space-between;gap:var(--space-1)}
+.menu li span{color:var(--color-muted);font-size:.92rem;text-align:right}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-1);margin-top:var(--space-4)}
+.strip img{border-radius:var(--radius);aspect-ratio:1;object-fit:cover;width:100%}
+
+.gf{background:var(--color-chili);color:var(--color-cream);padding:var(--space-4) 0}
+.gf .wrap{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);align-items:center;justify-content:space-between}
+.gf p{margin:0;font-family:var(--font-display);font-size:clamp(1.3rem,2.6vw,1.8rem);max-width:34ch;line-height:1.25}
+.gf small{display:block;font-family:var(--font-body);font-size:.95rem;opacity:.85;margin-top:.4rem}
+
+.class .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-4);align-items:center}
+.class .pics{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--space-2)}
+.class .pics img{border-radius:var(--radius);width:100%;height:100%;object-fit:cover}
+.class .btn{background:var(--color-chili);color:var(--color-cream)}
+.class .btn.ghost{background:transparent;color:var(--color-chili)}
+
+.visit{background:var(--color-chili-2);color:var(--color-cream)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+.visit .lede{color:oklch(0.97 0.02 85 / .8)}
+.visit dl{margin:0;background:oklch(0.36 0.12 28);border-radius:var(--radius);padding:var(--space-3)}
+.visit dt{font-family:var(--font-display);font-size:1.15rem;margin-top:var(--space-2)}
+.visit dt:first-child{margin-top:0}
+.visit dd{margin:0}
+footer{padding:var(--space-4) 0 var(--space-6);font-size:.86rem;color:var(--color-muted);text-align:center}
+footer p{margin:.3rem 0}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:1px;background:var(--color-chili-2);z-index:5}
+.bar a{flex:1;text-align:center;padding:.95rem .5rem;background:var(--color-chili-2);color:var(--color-cream);text-decoration:none;font-weight:600}
+.bar a:first-child{background:var(--color-cream);color:var(--color-chili-2)}
+@media (max-width:900px){
+  .paste .wrap,.class .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+  .mortar{width:200px}
+  .menu .cols{grid-template-columns:minmax(0,1fr)}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bar{display:flex}
+  body .i18n{bottom:4.6rem}
+  footer{padding-bottom:7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Sample website made for Gaeng Phet Restaurant. Not live yet; nothing here is final.</div>
+<header class="hero">
+  <img src="img/spread.jpg" alt="A table of Thai curries, stir-fries and rice at Gaeng Phet" width="1600" height="1000">
+  <div class="wrap">
+    <p class="thai" data-no-i18n>ร้านอาหารแกงเผ็ด</p>
+    <h1>Gaeng Phet</h1>
+    <p>A family Thai kitchen in Chaweng. Curries made the home way, gluten-free options, and cooking classes with the owner. Every day from 11:00 to 23:00.</p>
+    <div class="btns">
+      <a class="btn" href="#curry">Pick a curry</a>
+      <a class="btn ghost" href="#class">Cooking class</a>
+      <a class="btn ghost" href="tel:+66815979348">Call</a>
+    </div>
+    <p class="rate">4.8 on Google Maps from 219 reviews (Dec 2026).</p>
+  </div>
+</header>
+
+<section class="paste" id="curry">
+  <div class="wrap">
+    <div>
+      <div class="mortar" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <ellipse cx="100" cy="168" rx="70" ry="10" fill="oklch(0.3 0.03 40 / .15)"/>
+          <path d="M28 92 Q30 165 100 165 Q170 165 172 92Z" fill="oklch(0.55 0.01 60)"/>
+          <ellipse cx="100" cy="92" rx="72" ry="20" fill="oklch(0.66 0.01 60)"/>
+          <ellipse id="dab" cx="100" cy="94" rx="56" ry="13" fill="var(--tint)" style="transition:fill .6s"/>
+          <g class="pestle"><rect x="112" y="10" width="26" height="96" rx="13" transform="rotate(28 125 58)" fill="oklch(0.5 0.01 60)"/></g>
+        </svg>
+      </div>
+      <h2>Pick a curry</h2>
+      <p class="lede">Gaeng phet means red curry. Choose a paste to see the bowl from our kitchen.</p>
+      <div class="dabs" role="group" aria-label="Curries">
+        <button type="button" aria-pressed="true" style="--c:var(--paste-red)" data-img="red" data-name="Red curry" data-th="แกงเผ็ด">Red</button>
+        <button type="button" aria-pressed="false" style="--c:var(--paste-green)" data-img="green" data-name="Green curry" data-th="แกงเขียวหวาน">Green</button>
+        <button type="button" aria-pressed="false" style="--c:var(--paste-yellow)" data-img="yellow" data-name="Yellow curry" data-th="แกงกะหรี่">Yellow</button>
+        <button type="button" aria-pressed="false" style="--c:var(--paste-panang)" data-img="panang" data-name="Panang curry" data-th="แกงพะแนง">Panang</button>
+      </div>
+    </div>
+    <figure class="bowl" id="bowl"><img src="img/red.jpg" alt="Red curry from Gaeng Phet" width="700" height="700"><figcaption><b id="bname">Red curry</b><span id="bth" data-no-i18n>แกงเผ็ด</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>From our kitchen</h2>
+    <p class="lede">The Thai favourites on our menu. Ask for the full list and today's prices at the table.</p>
+    <div class="cols">
+      <div><h3>Soup and curry</h3><ul>
+        <li>Tom yum goong <span>spicy prawn soup</span></li>
+        <li>Green curry with chicken</li>
+        <li>Massaman curry</li>
+        <li>Panang curry</li>
+      </ul></div>
+      <div><h3>From the wok</h3><ul>
+        <li>Pad thai</li>
+        <li>Pad kra pao <span>holy basil</span></li>
+        <li>Chicken with cashew nuts</li>
+        <li>Fried prawns with sauce</li>
+      </ul></div>
+      <div><h3>Salad, grill and sweet</h3><ul>
+        <li>Som tam <span>papaya salad</span></li>
+        <li>Chicken satay</li>
+        <li>Fried fish with chili dip</li>
+        <li>Mango sticky rice</li>
+      </ul></div>
+    </div>
+    <div class="strip">
+      <img src="img/padthai.jpg" alt="Pad thai with prawns" loading="lazy" width="700" height="700">
+      <img src="img/krapao.jpg" alt="Pad kra pao" loading="lazy" width="700" height="700">
+      <img src="img/cashew.jpg" alt="Chicken with cashew nuts" loading="lazy" width="700" height="700">
+      <img src="img/tamarind.jpg" alt="Fried prawns with sauce and salad" loading="lazy" width="700" height="700">
+      <img src="img/fish.jpg" alt="Whole fried fish with chili dip" loading="lazy" width="700" height="700">
+      <img src="img/seafood.jpg" alt="Stir-fried seafood with mussels" loading="lazy" width="700" height="700">
+    </div>
+  </div>
+</section>
+
+<div class="gf">
+  <div class="wrap">
+    <p>Gluten-free? Tell us when you order.<small>Guests who eat gluten-free come here often. Ask us which dishes work for you.</small></p>
+    <a class="btn" href="tel:+66815979348">Ask us</a>
+  </div>
+</div>
+
+<section class="class" id="class">
+  <div class="wrap">
+    <div class="pics">
+      <img src="img/class.jpg" alt="Guests cooking at the woks in a Gaeng Phet cooking class" loading="lazy" width="900" height="675">
+      <img src="img/prep.jpg" alt="Herbs, chilies and sauces set out for a cooking class" loading="lazy" width="800" height="1000">
+    </div>
+    <div>
+      <h2>Cook it yourself</h2>
+      <p class="lede">Join a Thai cooking class with the owner and cook your own Thai dishes. Call or message us for the next date and the price.</p>
+      <div class="btns">
+        <a class="btn" href="tel:+66815979348">Call to book</a>
+        <a class="btn ghost" href="https://www.facebook.com/patsamui/">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <div>
+      <h2>Find us</h2>
+      <p class="lede">In Chaweng's community area, Soi 4, a short walk from the main road. Friendly dogs live here too.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Gaeng+Phet+Restaurant+%26+Cooking+class+Koh+Samui">Open in Google Maps</a>
+        <a class="btn ghost" href="tel:+66815979348">Call us</a>
+      </div>
+    </div>
+    <dl>
+      <dt>Address</dt><dd>162/114 Moo 2, Chaweng Chumchon Yai, Soi 4, Bo Phut, Koh Samui 84320</dd>
+      <dt>Hours</dt><dd>Every day, 11:00 to 23:00 (Sunday from 11:30)</dd>
+      <dt>Phone</dt><dd>081 597 9348</dd>
+    </dl>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Gaeng Phet Restaurant & Cooking Class, Chaweng, Koh Samui.</p>
+    <p>Photos from Gaeng Phet's own Google Maps uploads; details from Google Maps, December 2026.</p>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+66815979348">Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Gaeng+Phet+Restaurant+%26+Cooking+class+Koh+Samui">Directions</a>
+  <a href="#menu">Menu</a>
+</nav>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var sec=document.getElementById('curry'),bowl=document.getElementById('bowl'),img=bowl.querySelector('img'),bn=document.getElementById('bname'),bt=document.getElementById('bth'),btns=sec.querySelectorAll('.dabs button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    sec.style.setProperty('--tint',b.style.getPropertyValue('--c'));
+    bowl.classList.add('swap');
+    setTimeout(function(){img.src='img/'+b.dataset.img+'.jpg';img.alt=b.dataset.name+' from Gaeng Phet';
+      var th=document.documentElement.lang==='th';bn.textContent=th?b.dataset.th:b.dataset.name;bt.textContent=th?b.dataset.name:b.dataset.th;
+      bowl.classList.remove('swap')},300);
+  })});
+})();
+</script>
+<script src="th.js"></script>
+<script src="../i18n.js"></script>
+</body>
+</html>

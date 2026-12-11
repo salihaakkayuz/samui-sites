@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mr.Kimchi, Korean restaurant in Bophut</title>
+<meta name="description" content="Korean home cooking on the ring road in Bophut, Koh Samui: kimchi stew, bibimbap, Korean fried chicken, dumplings and bulgogi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* hallmark: shape "open the dosirak" — the menu is a steel lunch tray; its lid slides away as you reach it and each compartment holds one dish with its Korean, Thai and English name
+   theme custom "red awning" from their shop front: signboard red, awning stripes, steel grey, rice white
+   dynamic: lid slides off on scroll; striped awning edge on the header
+   critique: prices only where their printed menu page shows them; hours shown exactly as Google Maps lists them */
+:root{
+  --color-red:oklch(0.55 0.2 25);
+  --color-red-2:oklch(0.45 0.17 25);
+  --color-rice:oklch(0.985 0.005 90);
+  --color-steel:oklch(0.86 0.005 250);
+  --color-steel-2:oklch(0.74 0.008 250);
+  --color-steel-3:oklch(0.94 0.004 250);
+  --color-ink:oklch(0.22 0.02 25);
+  --color-muted:oklch(0.47 0.02 25);
+  --font-display:"Do Hyeon",system-ui,sans-serif;
+  --font-body:"Nunito Sans",system-ui,sans-serif;
+  --space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2.5rem;--space-5:4rem;--space-6:6rem;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-rice);color:var(--color-ink);font:400 1.04rem/1.6 var(--font-body)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--color-red);outline-offset:3px}
+.wrap{width:min(1140px,100% - 2*var(--space-3));margin-inline:auto}
+.demo{font-size:.88rem;text-align:center;padding:.55rem var(--space-2);background:var(--color-ink);color:var(--color-rice)}
+
+.sign{background:var(--color-red);color:var(--color-rice);text-align:center;padding:var(--space-3) var(--space-2) var(--space-2)}
+.sign h1{font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,8vw,5.4rem);line-height:1;margin:0;letter-spacing:.02em}
+.sign p{margin:.2rem 0 0;font-weight:800;letter-spacing:.2em;font-size:.9rem}
+.awning{height:46px;background:repeating-linear-gradient(90deg,var(--color-red-2) 0 46px,var(--color-red) 46px 92px);
+  -webkit-mask:radial-gradient(23px at 23px 0,#000 98%,transparent) 0 0/46px 46px repeat-x;mask:radial-gradient(23px at 23px 0,#000 98%,transparent) 0 0/46px 46px repeat-x}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:var(--space-4);align-items:center;padding:var(--space-3) 0 var(--space-5)}
+.hero h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,3.8vw,3rem);line-height:1.1;margin:0 0 var(--space-2)}
+.hero p{margin:0 0 var(--space-3);max-width:44ch;color:var(--color-muted)}
+.btns{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.btn{display:inline-block;padding:.8rem 1.3rem;border-radius:999px;background:var(--color-red);color:var(--color-rice);font-weight:800;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--color-red);box-shadow:inset 0 0 0 2px currentColor}
+.hero img{border-radius:var(--radius);width:100%;aspect-ratio:4/5;object-fit:cover}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-1);margin-bottom:var(--space-3)}
+.duo img{border-radius:50%;aspect-ratio:1;object-fit:cover}
+.rate{font-size:.88rem;color:var(--color-muted);margin-top:var(--space-2)}
+
+section{padding:var(--space-5) 0}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,3.8vw,3rem);line-height:1.1;margin:0 0 var(--space-1)}
+.lede{color:var(--color-muted);max-width:54ch;margin:0 0 var(--space-4)}
+
+/* the tray */
+.tray-sec{background:var(--color-steel-3)}
+.tray{position:relative;padding:18px;border-radius:28px;background:linear-gradient(145deg,var(--color-steel),var(--color-steel-2));box-shadow:inset 0 2px 0 oklch(1 0 0 / .6),0 20px 40px oklch(0.3 0.01 250 / .25);overflow:hidden}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cell{border-radius:18px;padding:var(--space-2);background:linear-gradient(160deg,var(--color-steel-3),var(--color-steel));box-shadow:inset 0 4px 10px oklch(0.3 0.01 250 / .25),inset 0 -2px 0 oklch(1 0 0 / .7);display:flex;flex-direction:column}
+.cell.big{grid-column:span 2;grid-row:span 2}
+.cell img{border-radius:12px;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:.7rem}
+.cell.big img{aspect-ratio:4/3}
+.kr{font-family:var(--font-display);font-size:1.15rem;color:var(--color-red-2);line-height:1.2}
+.cell h3{font-size:1.02rem;margin:.1rem 0 .1rem;line-height:1.3}
+.th{font-size:.9rem;color:var(--color-muted)}
+.pr{margin-top:auto;padding-top:.5rem;font-weight:800;color:var(--color-red)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;background:oklch(0.9 0.08 140);color:oklch(0.35 0.08 140);border-radius:999px;padding:.05rem .55rem;margin-top:.3rem}
+.lid{position:absolute;inset:0;border-radius:28px;background:linear-gradient(150deg,var(--color-steel-3),var(--color-steel-2) 70%);display:grid;place-items:center;z-index:2;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
+.lid span{font-family:var(--font-display);font-size:clamp(2rem,6vw,4rem);color:var(--color-steel-2);text-shadow:0 1px 0 oklch(1 0 0 / .8)}
+.lid::after{content:"";position:absolute;left:50%;top:50%;width:90px;height:14px;margin:-60px 0 0 -45px;border-radius:999px;background:var(--color-steel-2)}
+.open .lid{transform:translateY(-105%)}
+.no-js .lid{display:none}
+
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2)}
+.more figure{margin:0}
+.more img{border-radius:var(--radius);aspect-ratio:1;object-fit:cover;width:100%}
+.more figcaption{margin-top:.5rem;font-weight:600}
+.more .kr{display:block}
+
+.room .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--space-4);align-items:center}
+.room img{border-radius:var(--radius);width:100%;aspect-ratio:16/10;object-fit:cover}
+.room ul{margin:0;padding:0;list-style:none}
+.room li{padding:.5rem 0;border-bottom:1px dashed oklch(0.55 0.2 25 / .3)}
+
+.visit{background:var(--color-red);color:var(--color-rice)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+.visit .lede{color:oklch(0.985 0.005 90 / .85)}
+.visit .btn{background:var(--color-rice);color:var(--color-red)}
+.visit .btn.ghost{background:transparent;color:var(--color-rice)}
+.visit dl{margin:0;background:var(--color-red-2);border-radius:var(--radius);padding:var(--space-3)}
+.visit dt{font-family:var(--font-display);font-size:1.2rem;margin-top:var(--space-2)}
+.visit dt:first-child{margin-top:0}
+.visit dd{margin:0}
+.week{display:grid;grid-template-columns:auto 1fr;gap:.1rem var(--space-2)}
+footer{padding:var(--space-4) 0 var(--space-6);font-size:.86rem;color:var(--color-muted);text-align:center}
+footer p{margin:.3rem 0}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:1px;background:var(--color-red-2);z-index:5}
+.bar a{flex:1;text-align:center;padding:.95rem .5rem;background:var(--color-red);color:var(--color-rice);text-decoration:none;font-weight:800}
+.bar a:first-child{background:var(--color-rice);color:var(--color-red)}
+@media (max-width:900px){
+  .hero .wrap,.room .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero img{aspect-ratio:4/3}
+  .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cell.big{grid-row:auto}
+  .more{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar{display:flex}
+  body .i18n{bottom:4.6rem}
+  footer{padding-bottom:7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.lid{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Sample website made for Mr.Kimchi. Not live yet; nothing here is final.</div>
+<header>
+  <div class="sign"><h1>Mr.Kimchi</h1><p>KOREAN RESTAURANT</p></div>
+  <div class="awning" aria-hidden="true"></div>
+</header>
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <div class="duo">
+        <img src="img/stew.jpg" alt="Kimchi stew in a stone pot" width="800" height="800">
+        <img src="img/bibimbap.jpg" alt="Bibimbap with a fried egg" width="800" height="800">
+        <img src="img/chicken.jpg" alt="Korean fried chicken" width="800" height="800">
+      </div>
+      <h2>Korean home cooking in Bophut</h2>
+      <p>Kimchi stew, bibimbap, Korean fried chicken, dumplings and bulgogi, on the ring road in Bophut. Eat in, take away or order for delivery.</p>
+      <div class="btns">
+        <a class="btn" href="#menu">See the menu</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Mr.Kimchi+Bophut+Koh+Samui">Directions</a>
+        <a class="btn ghost" href="tel:+66911591745">Call</a>
+      </div>
+      <p class="rate">4.9 on Google Maps from 531 reviews (Dec 2026).</p>
+    </div>
+    <img src="img/front.jpg" alt="Mr.Kimchi shop front with its red sign and awning" width="800" height="1000">
+  </div>
+</section>
+
+<section class="tray-sec" id="menu">
+  <div class="wrap">
+    <h2>Open the lunch box</h2>
+    <p class="lede">A few dishes from our menu, with their numbers. Prices in baht. Bulgogi comes with lettuce or rice, your choice.</p>
+    <div class="tray" id="tray">
+      <div class="lid" aria-hidden="true"><span>도시락</span></div>
+      <div class="cells">
+        <div class="cell big"><img src="img/table.jpg" alt="A Korean table with bulgogi, stew, noodles and side dishes" loading="lazy" width="800" height="599"><span class="kr">불고기</span><h3>9. Bulgogi, large</h3><span class="th">บูลโกกิ ชุดใหญ่</span><span class="pr">Pork 199 · Beef 369</span></div>
+        <div class="cell"><span class="kr">불고기도시락</span><h3>10. Bulgogi lunch set</h3><span class="th">บูลโกกิ เซตข้าว</span><span class="pr">139</span></div>
+        <div class="cell"><span class="kr">짜장면</span><h3>11. Jajangmyeon</h3><span class="th">จาจังมย็อน</span><span class="pr">179</span></div>
+        <div class="cell"><span class="kr">잡채</span><h3>12. Japchae</h3><span class="th">จั๊บแช</span><span class="tag">Can be vegetarian</span><span class="pr">179</span></div>
+        <div class="cell"><span class="kr">비빔국수</span><h3>13. Bibim-guksu, cold noodles</h3><span class="th">บิบิม-กุกซู</span><span class="tag">Can be vegetarian</span><span class="pr">179</span></div>
+        <div class="cell"><span class="kr">만두국</span><h3>14. Dumpling soup</h3><span class="th">มันดูกุก</span><span class="pr">179</span></div>
+        <div class="cell"><span class="kr">군만두</span><h3>15. Fried pork dumplings, 5 pcs</h3><span class="th">คุนมันดู</span><span class="pr">129</span></div>
+        <div class="cell"><span class="kr">야채군만두</span><h3>15-1. Fried vegan dumplings, 6 pcs</h3><span class="th">คุนมันดู วีแกน</span><span class="tag">Vegan</span><span class="pr">129</span></div>
+        <div class="cell"><span class="kr">팝만두튀김</span><h3>15-2. Popcorn dumplings, 10 pcs</h3><span class="th">เกี๊ยวป๊อปคอร์น</span><span class="pr">129</span></div>
+        <div class="cell"><span class="kr">찐만두</span><h3>16. Steamed dumplings, 4 pcs</h3><span class="th">จินมันดู</span><span class="pr">119</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="favs">
+  <div class="wrap">
+    <h2>What people come back for</h2>
+    <p class="lede">The dishes our guests mention most.</p>
+    <div class="more">
+      <figure><img src="img/stew.jpg" alt="Kimchi stew" loading="lazy" width="800" height="800"><figcaption><span class="kr">김치찌개</span>Kimchi stew</figcaption></figure>
+      <figure><img src="img/bibimbap.jpg" alt="Bibimbap" loading="lazy" width="800" height="800"><figcaption><span class="kr">비빔밥</span>Bibimbap</figcaption></figure>
+      <figure><img src="img/chicken.jpg" alt="Korean fried chicken" loading="lazy" width="800" height="800"><figcaption><span class="kr">양념치킨</span>Korean fried chicken</figcaption></figure>
+      <figure><img src="img/tteokbokki.jpg" alt="Tteokbokki rice cakes in red sauce" loading="lazy" width="800" height="800"><figcaption><span class="kr">떡볶이</span>Tteokbokki</figcaption></figure>
+      <figure><img src="img/gimbap.jpg" alt="Gimbap rolls" loading="lazy" width="800" height="800"><figcaption><span class="kr">김밥</span>Gimbap</figcaption></figure>
+      <figure><img src="img/kkoma.jpg" alt="Mini gimbap with sesame" loading="lazy" width="800" height="600"><figcaption><span class="kr">꼬마김밥</span>Mini gimbap</figcaption></figure>
+      <figure><img src="img/samgyetang.jpg" alt="Samgyetang chicken soup" loading="lazy" width="800" height="800"><figcaption><span class="kr">삼계탕</span>Samgyetang</figcaption></figure>
+      <figure><img src="img/jajang.jpg" alt="Jajangmyeon black bean noodles" loading="lazy" width="800" height="800"><figcaption><span class="kr">짜장면</span>Jajangmyeon</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="room">
+  <div class="wrap">
+    <img src="img/room.jpg" alt="Inside Mr.Kimchi, with guests at the tables" loading="lazy" width="1200" height="750">
+    <div>
+      <h2>A small Korean room</h2>
+      <ul>
+        <li>Korean music and air conditioning</li>
+        <li>Outdoor seats on the green</li>
+        <li>Takeaway and delivery</li>
+        <li>Good for lunch and dinner</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <div>
+      <h2>Find us</h2>
+      <p class="lede">On the ring road in Bophut. Please call to check today's hours.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Mr.Kimchi+Bophut+Koh+Samui">Open in Google Maps</a>
+        <a class="btn ghost" href="tel:+66911591745">Call us</a>
+      </div>
+    </div>
+    <dl>
+      <dt>Address</dt><dd>26/16 Moo 3, Ring Road, Bo Phut, Koh Samui 84320</dd>
+      <dt>Hours on Google Maps</dt>
+      <dd class="week"><span>Mon</span><span>12:00 to 21:00</span><span>Tue</span><span>12:00 to 21:00</span><span>Wed</span><span>12:00 to 21:00</span><span>Thu</span><span>Closed</span><span>Fri</span><span>Closed</span><span>Sat</span><span>Closed</span><span>Sun</span><span>Closed</span></dd>
+      <dt>Phone</dt><dd>091 159 1745</dd>
+    </dl>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Mr.Kimchi Korean Restaurant, Bophut, Koh Samui.</p>
+    <p>Photos and prices from Mr.Kimchi's own Google Maps uploads; details from Google Maps, December 2026.</p>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+66911591745">Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Mr.Kimchi+Bophut+Koh+Samui">Directions</a>
+  <a href="#menu">Menu</a>
+</nav>
+<script>
+(function(){
+  var tray=document.getElementById('tray');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){tray.classList.add('open');return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){tray.classList.add('open')},250);io.disconnect()}})},{threshold:.3});
+  io.observe(tray);
+})();
+</script>
+<script src="th.js"></script>
+<script src="../i18n.js"></script>
+</body>
+</html>

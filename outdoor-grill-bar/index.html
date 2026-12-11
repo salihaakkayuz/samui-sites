@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Outdoor Grill & Bar, Chaweng</title>
+<meta name="description" content="Seafood, BBQ and Thai food on Chaweng Beach Road, opposite Centara Reserve. Open every day, 11:00 to midnight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* hallmark: shape "on the grate" — the BBQ boards sit on a dark grill grate; when a plate lands on it, gold sear marks are pressed across the photo
+   theme custom "logo green and gold" from their round sign: bottle green, gold script, charcoal grate, cream
+   dynamic: seafood / meat switch flips the whole board; sear marks draw in as plates come into view
+   critique: prices only from their printed BBQ pages; no happy-hour times shown because none were found */
+:root{
+  --color-green:oklch(0.33 0.07 160);
+  --color-green-2:oklch(0.27 0.06 160);
+  --color-gold:oklch(0.83 0.15 92);
+  --color-gold-2:oklch(0.7 0.13 85);
+  --color-coal:oklch(0.2 0.01 150);
+  --color-coal-2:oklch(0.27 0.012 150);
+  --color-cream:oklch(0.97 0.015 95);
+  --color-ink:oklch(0.22 0.03 160);
+  --color-muted:oklch(0.45 0.03 160);
+  --font-script:"Parisienne",cursive;
+  --font-body:"Josefin Sans",system-ui,sans-serif;
+  --space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2.5rem;--space-5:4rem;--space-6:6rem;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-cream);color:var(--color-ink);font:400 1.05rem/1.6 var(--font-body)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--color-gold);outline-offset:3px}
+.wrap{width:min(1140px,100% - 2*var(--space-3));margin-inline:auto}
+.demo{font-size:.88rem;text-align:center;padding:.55rem var(--space-2);background:var(--color-coal);color:var(--color-cream)}
+
+.hero{position:relative;background:var(--color-green);color:var(--color-cream);overflow:hidden}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-4);align-items:center;padding:var(--space-4) 0}
+.seal{width:min(330px,80%);aspect-ratio:1;border-radius:50%;background:var(--color-green-2);display:grid;place-items:center;position:relative;margin-bottom:var(--space-3);box-shadow:0 0 0 2px oklch(0.83 0.15 92 / .25)}
+.seal::before{content:"";position:absolute;inset:7%;border-radius:50%;border:3px solid var(--color-gold);border-color:var(--color-gold) transparent var(--color-gold) transparent;transform:rotate(-30deg)}
+.js .seal::before{animation:turn 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes turn{from{transform:rotate(-200deg);opacity:0}to{transform:rotate(-30deg);opacity:1}}
+.seal h1{margin:0;text-align:center;font-weight:400;line-height:1}
+.seal .script{display:block;font-family:var(--font-script);font-size:clamp(3.4rem,7vw,5.2rem);color:var(--color-gold)}
+.seal .caps{display:block;font-size:.95rem;letter-spacing:.35em;margin-top:.4rem;padding-left:.35em}
+.hero p{margin:0 0 var(--space-3);max-width:40ch;opacity:.9}
+.btns{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.btn{display:inline-block;padding:.8rem 1.35rem;border-radius:999px;background:var(--color-gold);color:var(--color-coal);font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.hero figure{margin:0}
+.hero figure img{border-radius:var(--radius);width:100%;aspect-ratio:16/10;object-fit:cover}
+.rate{font-size:.88rem;opacity:.72;margin-top:var(--space-2)}
+
+section{padding:var(--space-5) 0}
+h2{font-family:var(--font-script);font-weight:400;font-size:clamp(2.6rem,5vw,3.8rem);line-height:1.05;margin:0 0 var(--space-1);color:var(--color-green)}
+.lede{color:var(--color-muted);max-width:56ch;margin:0 0 var(--space-4)}
+
+.catch .plates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-2)}
+.catch figure{margin:0}
+.catch img{border-radius:50%;aspect-ratio:1;object-fit:cover;width:100%;box-shadow:0 0 0 5px var(--color-cream),0 0 0 7px var(--color-gold-2)}
+.catch figcaption{text-align:center;margin-top:.8rem;font-weight:600}
+
+/* the grate */
+.grill{background:var(--color-coal);color:var(--color-cream)}
+.grill h2{color:var(--color-gold)}
+.grill .lede{color:oklch(0.97 0.015 95 / .72)}
+.switch{display:inline-flex;background:var(--color-coal-2);border-radius:999px;padding:4px;margin-bottom:var(--space-4)}
+.switch button{font:700 1rem var(--font-body);letter-spacing:.06em;border:0;background:transparent;color:var(--color-cream);padding:.7rem 1.4rem;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.switch button[aria-pressed=true]{background:var(--color-gold);color:var(--color-coal)}
+.board{position:relative;padding:var(--space-3);border-radius:var(--radius);background:
+  repeating-linear-gradient(90deg,transparent 0 30px,oklch(0.32 0.01 150) 30px 34px),var(--color-coal-2)}
+.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3) var(--space-2)}
+.items[hidden]{display:none}
+.items.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
+.two .ph img{aspect-ratio:4/3}
+.item{margin:0;background:var(--color-coal);border-radius:var(--radius);padding:var(--space-1);box-shadow:0 10px 24px oklch(0 0 0 / .35)}
+.ph{position:relative;border-radius:8px;overflow:hidden}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(-35deg,transparent 0 26px,oklch(0.18 0.02 60 / .4) 26px 30px);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.3,.8,.2,1)}
+.on .ph::after{transform:scaleX(1)}
+.item h3{font-size:1rem;font-weight:600;margin:.7rem .2rem .1rem;line-height:1.3}
+.item .p{margin:0 .2rem .2rem;color:var(--color-gold);font-weight:700}
+#sea2{margin-top:var(--space-3)}
+.txt .item{display:flex;flex-direction:column;justify-content:space-between;min-height:7.5rem;padding:var(--space-2);border-top:3px solid var(--color-gold-2)}
+.txt .item h3{margin:0 0 .5rem}
+.note{margin:var(--space-3) 0 0;color:oklch(0.97 0.015 95 / .72);font-size:.95rem}
+
+.place .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-4);align-items:center}
+.place img{border-radius:var(--radius);width:100%;aspect-ratio:16/10;object-fit:cover}
+.place ul{list-style:none;padding:0;margin:0}
+.place li{padding:.55rem 0;border-bottom:1px solid oklch(0.33 0.07 160 / .15)}
+
+.visit{background:var(--color-green);color:var(--color-cream)}
+.visit h2{color:var(--color-gold)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+.visit .lede{color:oklch(0.97 0.015 95 / .78)}
+.visit dl{margin:0;background:var(--color-green-2);border-radius:var(--radius);padding:var(--space-3)}
+.visit dt{color:var(--color-gold);font-weight:700;margin-top:var(--space-2)}
+.visit dt:first-child{margin-top:0}
+.visit dd{margin:0}
+footer{padding:var(--space-4) 0 var(--space-6);font-size:.86rem;color:var(--color-muted);text-align:center}
+footer p{margin:.3rem 0}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:1px;background:var(--color-coal);z-index:5}
+.bar a{flex:1;text-align:center;padding:.95rem .5rem;background:var(--color-green);color:var(--color-cream);text-decoration:none;font-weight:700}
+.bar a:first-child{background:var(--color-gold);color:var(--color-coal)}
+@media (max-width:900px){
+  .hero .wrap,.place .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .seal{width:min(250px,70%);margin-inline:auto}
+  .catch .plates{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .board{padding:var(--space-2)}
+  .bar{display:flex}
+  body .i18n{bottom:4.6rem}
+  footer{padding-bottom:7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ph::after{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+<div class="demo">Sample website made for Outdoor Grill & Bar. Not live yet; nothing here is final.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="seal"><h1><span class="script">Outdoor</span><span class="caps">GRILL &amp; BAR</span></h1></div>
+      <p>Seafood, BBQ and Thai food on Chaweng Beach Road, opposite Centara Reserve. Open every day, 11:00 to midnight.</p>
+      <div class="btns">
+        <a class="btn" href="#grill">See the BBQ</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Outdoor+Grill+%26+Bar+Chaweng+Koh+Samui">Directions</a>
+        <a class="btn ghost" href="tel:+66639922042">Call</a>
+      </div>
+      <p class="rate">4.9 on Google Maps from 1,230 reviews (Dec 2026).</p>
+    </div>
+    <figure><img src="img/night.jpg" alt="Outdoor Grill & Bar lit up at night on Chaweng Beach Road" width="1600" height="1000"></figure>
+  </div>
+</header>
+
+<section class="catch">
+  <div class="wrap">
+    <h2>From the sea</h2>
+    <p class="lede">Blue crab, oysters, river prawns and Thai classics. Photos from our own kitchen.</p>
+    <div class="plates">
+      <figure><img src="img/crab.jpg" alt="Steamed blue crabs" loading="lazy" width="700" height="700"><figcaption>Blue crab</figcaption></figure>
+      <figure><img src="img/oysters.jpg" alt="Fresh oysters with lime and white wine" loading="lazy" width="700" height="700"><figcaption>Oysters</figcaption></figure>
+      <figure><img src="img/prawns.jpg" alt="Baked prawns with glass noodles" loading="lazy" width="700" height="700"><figcaption>Prawns with glass noodles</figcaption></figure>
+      <figure><img src="img/curry.jpg" alt="Prawns in red curry sauce" loading="lazy" width="700" height="700"><figcaption>Prawn curry</figcaption></figure>
+      <figure><img src="img/padthai.jpg" alt="Pad thai with rice and salad" loading="lazy" width="700" height="700"><figcaption>Pad thai</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="grill" id="grill">
+  <div class="wrap">
+    <h2>On the grill</h2>
+    <p class="lede">Every BBQ plate comes with corn, salad and roasted potatoes. Prices in baht.</p>
+    <div class="switch" role="group" aria-label="Choose a board">
+      <button type="button" aria-pressed="true" data-board="sea">Seafood BBQ</button>
+      <button type="button" aria-pressed="false" data-board="meat">Meat BBQ</button>
+    </div>
+    <div class="board">
+      <div class="items two" id="sea">
+        <figure class="item"><div class="ph"><img src="img/tiger.jpg" alt="Grilled tiger prawns" loading="lazy" width="700" height="700"></div><h3>Tiger prawns</h3><p class="p">499</p></figure>
+        <figure class="item"><div class="ph"><img src="img/snapper.jpg" alt="BBQ snapper with lemon" loading="lazy" width="700" height="700"></div><h3>BBQ snapper, red or white</h3><p class="p">380</p></figure>
+      </div>
+      <div class="items txt" id="sea2">
+        <div class="item"><h3>Grilled snapper, red or white</h3><p class="p">380</p></div>
+        <div class="item"><h3>Calamari</h3><p class="p">499</p></div>
+        <div class="item"><h3>Tuna steak</h3><p class="p">420</p></div>
+        <div class="item"><h3>Salmon steak</h3><p class="p">420</p></div>
+        <div class="item"><h3>Barracuda steak</h3><p class="p">340</p></div>
+        <div class="item"><h3>Shark steak</h3><p class="p">340</p></div>
+      </div>
+      <div class="items txt" id="meat" hidden>
+        <div class="item"><h3>Spare ribs and pork chop</h3><p class="p">420</p></div>
+        <div class="item"><h3>Pork chop and mixed kebab</h3><p class="p">420</p></div>
+        <div class="item"><h3>Grilled sausage and mixed kebab</h3><p class="p">350</p></div>
+        <div class="item"><h3>Chicken breast and spare ribs</h3><p class="p">350</p></div>
+        <div class="item"><h3>Spare ribs and mixed kebab</h3><p class="p">350</p></div>
+        <div class="item"><h3>Spare ribs, chicken wings and leg</h3><p class="p">350</p></div>
+        <div class="item"><h3>Chicken wing or leg and sausage</h3><p class="p">350</p></div>
+        <div class="item"><h3>Chicken breast and mixed kebab</h3><p class="p">320</p></div>
+      </div>
+    </div>
+    <p class="note">Seafood plates can come with French fries instead of potatoes. Thai dishes, cocktails, beer and coffee are on the full menu.</p>
+  </div>
+</section>
+
+<section class="place">
+  <div class="wrap">
+    <img src="img/inside.jpg" alt="Tables under the roof at Outdoor Grill & Bar, full of guests at night" loading="lazy" width="1200" height="750">
+    <div>
+      <h2>Come as you are</h2>
+      <p class="lede">An open-air place under a high roof, with plants, fans and the street lights of Chaweng.</p>
+      <ul>
+        <li>Thai food: tom yum, panang and yellow curry, pad thai</li>
+        <li>Fresh fish and red snapper</li>
+        <li>Cocktails, beer and wine</li>
+        <li>Open late, every day</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <h2>Find us</h2>
+      <p class="lede">On Chaweng Beach Road, across from Centara Reserve.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Outdoor+Grill+%26+Bar+Chaweng+Koh+Samui">Open in Google Maps</a>
+        <a class="btn ghost" href="tel:+66639922042">Call us</a>
+      </div>
+    </div>
+    <dl>
+      <dt>Address</dt><dd>38, opposite Centara Reserve, 110 Chaweng Beach Road, Moo 3, Bo Phut, Koh Samui 84320</dd>
+      <dt>Hours</dt><dd>Every day, 11:00 to midnight</dd>
+      <dt>Phone</dt><dd>063 992 2042</dd>
+    </dl>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Outdoor Grill & Bar, Chaweng, Koh Samui.</p>
+    <p>Photos and prices from Outdoor Grill & Bar's own Google Maps uploads; details from Google Maps, December 2026.</p>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+66639922042">Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Outdoor+Grill+%26+Bar+Chaweng+Koh+Samui">Directions</a>
+  <a href="#grill">Menu</a>
+</nav>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var btns=document.querySelectorAll('.switch button'),sea=[document.getElementById('sea'),document.getElementById('sea2')],meat=document.getElementById('meat');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var m=b.dataset.board==='meat';btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    sea.forEach(function(s){s.hidden=m});meat.hidden=!m;
+  })});
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,items=document.querySelectorAll('#sea .item');
+  if(reduce||!('IntersectionObserver' in window)){items.forEach(function(i){i.classList.add('on')});return}
+  items.forEach(function(i,n){i.querySelector('.ph').style.setProperty('--d',n);i.querySelector('.ph').style.transitionDelay=(n*120)+'ms'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.4});
+  items.forEach(function(i){io.observe(i)});
+})();
+</script>
+<script src="th.js"></script>
+<script src="../i18n.js"></script>
+</body>
+</html>

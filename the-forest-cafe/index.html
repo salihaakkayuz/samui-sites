@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Forest Cafe & Restaurant, Bophut</title>
+<meta name="description" content="A family-run Thai cafe under a thatched roof in Bophut, Koh Samui. Single-dish meals from 60 baht, smoothies, every day 11:00 to 20:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Lora:wght@400;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* hallmark: shape "price on a log" — every price sits on a cut log slice like the stump stools at their tables; the tree rings grow outwards as the slices come into view
+   theme custom "forest menu" from their printed menu card: sage green, pine, bark brown, thatch straw
+   dynamic: rings grow on each slice; the thatch fringe sways once on load
+   critique: prices from their printed single-dish menu; drinks shown without prices because none were found */
+:root{
+  --color-sage:oklch(0.72 0.07 130);
+  --color-sage-2:oklch(0.88 0.04 125);
+  --color-pine:oklch(0.33 0.06 150);
+  --color-bark:oklch(0.42 0.05 55);
+  --color-wood:oklch(0.75 0.07 70);
+  --color-wood-2:oklch(0.64 0.07 60);
+  --color-straw:oklch(0.8 0.07 85);
+  --color-paper:oklch(0.97 0.015 100);
+  --color-ink:oklch(0.24 0.03 140);
+  --color-muted:oklch(0.45 0.03 140);
+  --font-display:"Amatic SC",cursive;
+  --font-body:"Lora",Georgia,serif;
+  --space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2.5rem;--space-5:4rem;--space-6:6rem;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:400 1.04rem/1.6 var(--font-body)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--color-pine);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2*var(--space-3));margin-inline:auto}
+.demo{font-size:.88rem;text-align:center;padding:.55rem var(--space-2);background:var(--color-pine);color:var(--color-paper);font-family:system-ui,sans-serif}
+
+.hero{background:var(--color-pine);color:var(--color-paper)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-4);align-items:center;padding:var(--space-4) 0 var(--space-5)}
+.th-name{font-family:"Sarabun",sans-serif;font-size:1.1rem;opacity:.8;margin:0}
+h1{font-family:var(--font-display);font-size:clamp(3.4rem,8vw,6rem);line-height:.9;margin:.2rem 0 var(--space-2);letter-spacing:.02em}
+.hero p{margin:0 0 var(--space-3);max-width:40ch;opacity:.9}
+.btns{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.btn{display:inline-block;padding:.8rem 1.3rem;border-radius:999px;background:var(--color-straw);color:var(--color-ink);font-weight:600;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.hero figure{margin:0;position:relative}
+.hero figure img{border-radius:var(--radius);width:100%;aspect-ratio:16/10;object-fit:cover}
+.rate{font-size:.88rem;opacity:.75;margin-top:var(--space-2)}
+.fringe{height:34px;background:repeating-linear-gradient(100deg,var(--color-straw) 0 5px,var(--color-wood-2) 5px 7px,var(--color-straw) 7px 11px);
+  -webkit-mask:linear-gradient(#000,#000) top/100% 12px no-repeat,repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 12px);mask:linear-gradient(#000,#000) top/100% 12px no-repeat,repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 12px);transform-origin:top}
+.js .fringe{animation:sway 2.4s ease-in-out both}
+@keyframes sway{0%{transform:skewX(8deg)}40%{transform:skewX(-5deg)}70%{transform:skewX(2deg)}100%{transform:none}}
+
+section{padding:var(--space-5) 0}
+h2{font-family:var(--font-display);font-size:clamp(2.6rem,5vw,3.8rem);line-height:1;margin:0 0 var(--space-1);color:var(--color-pine)}
+.lede{color:var(--color-muted);max-width:54ch;margin:0 0 var(--space-4)}
+
+/* log slices */
+.menu{background:var(--color-sage-2)}
+.logs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4) var(--space-3)}
+.dish{text-align:center}
+.slice{position:relative;width:min(150px,80%);aspect-ratio:1;margin:0 auto var(--space-2);border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,var(--color-wood) 0 42%,transparent 43%),repeating-radial-gradient(circle,var(--color-wood) 0 7px,var(--color-wood-2) 7px 9px);
+  box-shadow:0 0 0 9px var(--color-bark),0 12px 20px oklch(0.3 0.04 60 / .3)}
+.slice b{position:relative;font-family:var(--font-display);font-size:2.4rem;line-height:1;color:var(--color-ink)}
+.slice::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,var(--color-wood) 0 7px,var(--color-wood-2) 7px 9px);transform:scale(.35);opacity:0}
+.js .slice::after{opacity:1;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .4s 1s}
+.js .on .slice::after{transform:scale(1);opacity:0}
+.dish h3{font-family:var(--font-body);font-size:1.05rem;font-weight:600;margin:0}
+.dish .th{font-family:"Sarabun",sans-serif;font-size:.92rem;color:var(--color-muted);display:block}
+.dish .opt{font-size:.9rem;color:var(--color-bark);margin-top:.2rem}
+.small{margin-top:var(--space-4);color:var(--color-muted);font-size:.95rem}
+
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2)}
+.plates img{border-radius:50%;aspect-ratio:1;object-fit:cover;width:100%;box-shadow:0 0 0 6px var(--color-paper),0 0 0 8px var(--color-sage)}
+
+.drinks .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-4);align-items:center}
+.drinks img{border-radius:var(--radius);width:100%;aspect-ratio:4/3;object-fit:cover}
+.drinks ul{list-style:none;margin:0;padding:0}
+.drinks li{padding:.4rem 0;break-inside:avoid}
+.drinks li::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:var(--color-sage);margin-right:.6rem;box-shadow:0 0 0 2px var(--color-bark)}
+
+.hut{background:var(--color-pine);color:var(--color-paper)}
+.hut h2{color:var(--color-straw)}
+.hut .pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2);margin-top:var(--space-3)}
+.hut .pics img{border-radius:var(--radius);width:100%;aspect-ratio:4/3;object-fit:cover}
+.hut p{max-width:56ch;opacity:.88;margin:0}
+
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+.visit .btn{background:var(--color-pine);color:var(--color-paper)}
+.visit .btn.ghost{background:transparent;color:var(--color-pine)}
+.visit dl{margin:0;background:var(--color-sage-2);border-radius:var(--radius);padding:var(--space-3)}
+.visit dt{font-family:var(--font-display);font-size:1.6rem;line-height:1.1;margin-top:var(--space-2);color:var(--color-pine)}
+.visit dt:first-child{margin-top:0}
+.visit dd{margin:0}
+footer{padding:var(--space-4) 0 var(--space-6);font-size:.86rem;color:var(--color-muted);text-align:center}
+footer p{margin:.3rem 0}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:1px;background:var(--color-pine);z-index:5}
+.bar a{flex:1;text-align:center;padding:.95rem .5rem;background:var(--color-pine);color:var(--color-paper);text-decoration:none;font-weight:600}
+.bar a:first-child{background:var(--color-straw);color:var(--color-ink)}
+@media (max-width:900px){
+  .hero .wrap,.drinks .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .logs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hut .pics{grid-template-columns:minmax(0,1fr)}
+  .bar{display:flex}
+  body .i18n{bottom:4.6rem}
+  footer{padding-bottom:7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.slice::after{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Sample website made for The Forest Cafe & Restaurant. Not live yet; nothing here is final.</div>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="th-name" data-no-i18n>เดอะ ฟอเรสท์</p>
+      <h1>The Forest Cafe &amp; Restaurant</h1>
+      <p>A family-run Thai cafe under a thatched roof in Bophut. Rice and noodle dishes from 60 baht, fresh fruit smoothies and Thai tea. Every day, 11:00 to 20:00.</p>
+      <div class="btns">
+        <a class="btn" href="#menu">See the menu</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=The+Forest+Cafe+%26+Resturant+Bophut+Koh+Samui">Directions</a>
+        <a class="btn ghost" href="tel:+66993603443">Call</a>
+      </div>
+      <p class="rate">4.8 on Google Maps from 80 reviews (Dec 2026).</p>
+    </div>
+    <figure><img src="img/front.jpg" alt="The thatched roof of The Forest Cafe by the road, with trees behind" width="1600" height="1000"></figure>
+  </div>
+  <div class="fringe" aria-hidden="true"></div>
+</header>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>Single dish meals</h2>
+    <p class="lede">From our printed menu. Prices in baht; where there are two, the price depends on pork, chicken or shrimp.</p>
+    <div class="logs">
+      <div class="dish"><div class="slice"><b>60</b></div><h3>Fried pork with garlic and pepper, with rice</h3><span class="th" data-no-i18n>ข้าวหมูทอดกระเทียม</span></div>
+      <div class="dish"><div class="slice"><b>70</b></div><h3>Fried shrimp with garlic and pepper, with rice</h3><span class="th" data-no-i18n>ข้าวกุ้งทอดกระเทียม</span></div>
+      <div class="dish"><div class="slice"><b>60</b></div><h3>Holy basil stir-fry with rice</h3><span class="th" data-no-i18n>ผัดกะเพรา</span><p class="opt">Pork, chicken or shrimp</p></div>
+      <div class="dish"><div class="slice"><b>60/70</b></div><h3>Pad see ew</h3><span class="th" data-no-i18n>ผัดซีอิ๊ว</span><p class="opt">Pork, chicken or shrimp</p></div>
+      <div class="dish"><div class="slice"><b>60/70</b></div><h3>Fried rice</h3><span class="th" data-no-i18n>ข้าวผัด</span><p class="opt">Pork, chicken or shrimp</p></div>
+      <div class="dish"><div class="slice"><b>60/70</b></div><h3>Thai sukiyaki, soup or stir-fried</h3><span class="th" data-no-i18n>สุกี้ น้ำ/แห้ง</span><p class="opt">Pork, chicken or shrimp</p></div>
+      <div class="dish"><div class="slice"><b>10/15</b></div><h3>Fried egg or Thai omelette</h3><span class="th" data-no-i18n>ไข่ดาว/ไข่เจียว</span></div>
+    </div>
+    <p class="small">Tom yum, green curry, pad thai and mango sticky rice are on the menu too. Ask at the counter.</p>
+  </div>
+</section>
+
+<section class="plates-sec">
+  <div class="wrap">
+    <h2>From our kitchen</h2>
+    <p class="lede">Plates we cooked and photographed ourselves.</p>
+    <div class="plates">
+      <img src="img/c1.jpg" alt="Holy basil chicken with rice and a fried egg" loading="lazy" width="500" height="500">
+      <img src="img/c2.jpg" alt="Garlic shrimp with rice and cucumber" loading="lazy" width="500" height="500">
+      <img src="img/c5.jpg" alt="Pad thai in a wooden bowl with bean sprouts and lime" loading="lazy" width="500" height="500">
+      <img src="img/c3.jpg" alt="Spicy spaghetti with sausage and basil" loading="lazy" width="500" height="500">
+    </div>
+  </div>
+</section>
+
+<section class="drinks">
+  <div class="wrap">
+    <img src="img/fruit.jpg" alt="Bananas, pineapple, mango and dragon fruit at the counter" loading="lazy" width="900" height="675">
+    <div>
+      <h2>Fruit on the counter</h2>
+      <p class="lede">Cold drinks for a hot afternoon.</p>
+      <ul>
+        <li>Fresh fruit smoothies</li><li>Thai tea</li><li>Iced coffee</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="hut">
+  <div class="wrap">
+    <h2>Under the thatch</h2>
+    <p>Wooden tables, tree stump stools and a roof of dried leaves, right by the road in Bophut.</p>
+    <div class="pics">
+      <img src="img/inside.jpg" alt="Wooden tables and stump stools under the thatched roof" loading="lazy" width="1000" height="750">
+      <img src="img/side.jpg" alt="The side of the cafe with its welcome sign and log fence" loading="lazy" width="1000" height="750">
+    </div>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <div>
+      <h2>Find us</h2>
+      <p class="lede">In Bophut, Koh Samui. Look for the thatched roof and the log fence.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Forest+Cafe+%26+Resturant+Bophut+Koh+Samui">Open in Google Maps</a>
+        <a class="btn ghost" href="tel:+66993603443">Call us</a>
+      </div>
+    </div>
+    <dl>
+      <dt>Address</dt><dd>1 Bo Phut, Koh Samui, Surat Thani 84320</dd>
+      <dt>Hours</dt><dd>Every day, 11:00 to 20:00</dd>
+      <dt>Phone</dt><dd>099 360 3443</dd>
+    </dl>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>The Forest Cafe & Restaurant, Bophut, Koh Samui.</p>
+    <p>Photos from The Forest Cafe's own Google Maps uploads; prices from their printed menu; details from Google Maps, December 2026.</p>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+66993603443">Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=The+Forest+Cafe+%26+Resturant+Bophut+Koh+Samui">Directions</a>
+  <a href="#menu">Menu</a>
+</nav>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var d=document.querySelectorAll('.dish');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){d.forEach(function(x){x.classList.add('on')});return}
+  d.forEach(function(x,i){x.querySelector('.slice').style.setProperty('--i',i)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.4});
+  d.forEach(function(x){io.observe(x)});
+})();
+</script>
+<script src="th.js"></script>
+<script src="../i18n.js"></script>
+</body>
+</html>
